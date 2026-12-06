@@ -3,6 +3,7 @@
   "title": "MONTAGEM ALQUIMIA",
   "artist": "h6itam, n7san7os & Mc Menor Do Alvorada",
   "year": 2026,
+  "q": 1,
   "bpm": 130,
   "file": "001.mp3"
  },
@@ -10,6 +11,7 @@
   "title": "MONTAGEM PLANALTA",
   "artist": "Pxter & SPORBLIX",
   "year": 2026,
+  "q": 3,
   "bpm": 125,
   "file": "002.mp3"
  },
@@ -17,6 +19,7 @@
   "title": "O' BALI DA (Slowed)",
   "artist": "KXLD",
   "year": 2026,
+  "q": 3,
   "bpm": 100,
   "file": "003.mp3"
  },
@@ -24,6 +27,7 @@
   "title": "MONTAGEM URANIUM (Slowed)",
   "artist": "ZAYLO",
   "year": 2026,
+  "q": 2,
   "bpm": 103,
   "file": "004.mp3"
  },
@@ -31,6 +35,7 @@
   "title": "PRESSADA (Slowed)",
   "artist": "Neo 1982",
   "year": 2026,
+  "q": 4,
   "bpm": 108,
   "file": "005.mp3"
  },
@@ -38,6 +43,7 @@
   "title": "SEM DEMORA (Slowed)",
   "artist": "DJ Samir, MXXNAVRA & SIXTINAGER",
   "year": 2026,
+  "q": 2,
   "bpm": 76,
   "file": "006.mp3"
  },
@@ -45,6 +51,7 @@
   "title": "Montagem Supersonic",
   "artist": "KHAOS, Jmilton & Mc Jajá",
   "year": 2025,
+  "q": 3,
   "bpm": 132,
   "file": "007.mp3"
  },
@@ -52,6 +59,7 @@
   "title": "VEM DE VIRANDO (SLOWED)",
   "artist": "DJ BINKS",
   "year": 2026,
+  "q": 3,
   "bpm": 107,
   "file": "008.mp3"
  },
@@ -59,6 +67,7 @@
   "title": "MONTAGEM XONADA",
   "artist": "MXZI, dj Samir & DJ Javi26",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "009.mp3"
  },
@@ -66,6 +75,7 @@
   "title": "MONTAGEM DELÍRIO (Super Slowed)",
   "artist": "ZXVREN",
   "year": 2026,
+  "q": 1,
   "bpm": 91,
   "file": "010.mp3"
  },
@@ -73,6 +83,7 @@
   "title": "MONTAGEM PEGADORA (Slowed)",
   "artist": "Rubikdice, Chilx & WAA",
   "year": 2026,
+  "q": 1,
   "bpm": 100,
   "file": "011.mp3"
  },
@@ -80,6 +91,7 @@
   "title": "Vem Vem",
   "artist": "Jmilton & MC Xangai",
   "year": 2025,
+  "q": 2,
   "bpm": 130,
   "file": "012.mp3"
  },
@@ -87,6 +99,7 @@
   "title": "MONTAGEM AURORA (Slowed)",
   "artist": "SXYGX",
   "year": 2026,
+  "q": 3,
   "bpm": 119,
   "file": "013.mp3"
  },
@@ -94,6 +107,7 @@
   "title": "SABADO (Slowed)",
   "artist": "ASTRΛLX",
   "year": 2026,
+  "q": 3,
   "bpm": 100,
   "file": "014.mp3"
  },
@@ -101,6 +115,7 @@
   "title": "Sem Sinal (Slowed)",
   "artist": "SOMBRA404",
   "year": 2026,
+  "q": 3,
   "bpm": 100,
   "file": "015.mp3"
  },
@@ -108,6 +123,7 @@
   "title": "DIA DELÍCIA",
   "artist": "Nakama, Mc Staff & ΣP",
   "year": 2025,
+  "q": 2,
   "bpm": 130,
   "file": "016.mp3"
  },
@@ -115,13 +131,23 @@
   "title": "MONTAGEM COMA",
   "artist": "Andromeda & elysian.",
   "year": 2025,
+  "q": 2,
   "bpm": 120,
   "file": "017.mp3"
+ },
+ {
+  "title": "MONTAGEM BAILÃO (feat. Mc Jhey)",
+  "artist": "Repsaj, ATLXS, MXZI & Mc Jhey",
+  "year": 2025,
+  "q": 2,
+  "bpm": 130,
+  "file": "018.mp3"
  },
  {
   "title": "MUNDO DANCA",
   "artist": "Yb Wasg'ood, SereveR & trusteki",
   "year": 2026,
+  "q": 3,
   "bpm": 110,
   "file": "019.mp3"
  },
@@ -129,6 +155,7 @@
   "title": "MONTAGEM SILICONADE - Slowed",
   "artist": "SICXRIUS",
   "year": 2025,
+  "q": 3,
   "bpm": 116,
   "file": "020.mp3"
  },
@@ -136,6 +163,7 @@
   "title": "MONTAGEM RITMADA (Slowed)",
   "artist": "Cape, MXSTERIXD & Tonzão",
   "year": 2026,
+  "q": 1,
   "bpm": 110,
   "file": "021.mp3"
  },
@@ -143,6 +171,7 @@
   "title": "MONTAGEM DOMER (Super Slowed)",
   "artist": "Paizo, DJ LXILL & DJ FallThox",
   "year": 2026,
+  "q": 1,
   "bpm": 103,
   "file": "022.mp3"
  },
@@ -150,6 +179,7 @@
   "title": "MONTAGEM RUGADA",
   "artist": "Cape, JXNDRO & Sayfalse",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "023.mp3"
  },
@@ -157,6 +187,7 @@
   "title": "MONTAGEM LADRÃO",
   "artist": "ATLXS, MXZI & Itamar Mc",
   "year": 2025,
+  "q": 1,
   "bpm": 130,
   "file": "024.mp3"
  },
@@ -164,6 +195,7 @@
   "title": "CLIMA LINDO (SLOWED)",
   "artist": "GXMZ & Repsaj",
   "year": 2025,
+  "q": 2,
   "bpm": 85,
   "file": "025.mp3"
  },
@@ -171,6 +203,7 @@
   "title": "Montagem Diamante Rosa (SLOWED)",
   "artist": "vtze archive & Mc Ster",
   "year": 2024,
+  "q": 2,
   "bpm": 113,
   "file": "026.mp3"
  },
@@ -178,6 +211,7 @@
   "title": "MENTE MÁ",
   "artist": "Nakama & Mc Staff",
   "year": 2025,
+  "q": 2,
   "bpm": 130,
   "file": "027.mp3"
  },
@@ -185,6 +219,7 @@
   "title": "Montagem Bandido",
   "artist": "Jmilton & Itamar Mc",
   "year": 2025,
+  "q": 2,
   "bpm": 135,
   "file": "028.mp3"
  },
@@ -192,6 +227,7 @@
   "title": "MATADORA",
   "artist": "DJ Asul",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "029.mp3"
  },
@@ -199,6 +235,7 @@
   "title": "Ela Só",
   "artist": "DJ BINKS",
   "year": 2026,
+  "q": 1,
   "bpm": 120,
   "file": "030.mp3"
  },
@@ -206,6 +243,7 @@
   "title": "MONTAGEM TENTA (Slowed)",
   "artist": "merunes, Mc Rd, DJ MH, DJ Lucca 01 & MC K3",
   "year": 2026,
+  "q": 1,
   "bpm": 103,
   "file": "031.mp3"
  },
@@ -213,6 +251,7 @@
   "title": "Jojo Funk",
   "artist": "ZENIN & UNIVXRSE",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "032.mp3"
  },
@@ -220,6 +259,7 @@
   "title": "Estoy",
   "artist": "ASTRΛLX",
   "year": 2026,
+  "q": 1,
   "bpm": 130,
   "file": "033.mp3"
  },
@@ -227,6 +267,7 @@
   "title": "GLORY",
   "artist": "Ogryzek",
   "year": 2024,
+  "q": 2,
   "bpm": 171,
   "file": "034.mp3"
  },
@@ -234,6 +275,7 @@
   "title": "oi oi funk (SLOWED PLUS)",
   "artist": "IMORTA1NA",
   "year": 2024,
+  "q": 4,
   "bpm": 90,
   "file": "035.mp3"
  },
@@ -241,6 +283,7 @@
   "title": "DANÇA NA CALÁBRIA",
   "artist": "RZXT!",
   "year": 2023,
+  "q": 4,
   "bpm": 130,
   "file": "036.mp3"
  },
@@ -248,6 +291,7 @@
   "title": "MONTAGEM RAIVA INTENSA",
   "artist": "SLOWEDCORE & Shyron",
   "year": 2024,
+  "q": 1,
   "bpm": 130,
   "file": "037.mp3"
  },
@@ -255,6 +299,7 @@
   "title": "REI DO MORRO",
   "artist": "WZ Beat, MC Delux & shonci",
   "year": 2023,
+  "q": 4,
   "bpm": 132,
   "file": "038.mp3"
  },
@@ -262,6 +307,7 @@
   "title": "REVENGE (Super Slowed)",
   "artist": "1HXSX & wnorg17",
   "year": 2025,
+  "q": 3,
   "bpm": 123,
   "file": "039.mp3"
  },
@@ -269,6 +315,7 @@
   "title": "RAVE",
   "artist": "Dxrk ダーク",
   "year": 2022,
+  "q": 1,
   "bpm": 120,
   "file": "040.mp3"
  },
@@ -276,6 +323,7 @@
   "title": "ADRENALINE",
   "artist": "Ariis",
   "year": 2023,
+  "q": 1,
   "bpm": 148,
   "file": "041.mp3"
  },
@@ -283,6 +331,7 @@
   "title": "FIGHT OR FLIGHT",
   "artist": "Ariis",
   "year": 2023,
+  "q": 1,
   "bpm": 135,
   "file": "042.mp3"
  },
@@ -290,6 +339,7 @@
   "title": "AURA",
   "artist": "Ogryzek",
   "year": 2024,
+  "q": 3,
   "bpm": 180,
   "file": "043.mp3"
  },
@@ -297,6 +347,7 @@
   "title": "GOZALO",
   "artist": "Ariis",
   "year": 2025,
+  "q": 3,
   "bpm": 172,
   "file": "044.mp3"
  },
@@ -304,6 +355,7 @@
   "title": "LOS VOLTAJE",
   "artist": "Sayfalse, Yb Wasg'ood & Ariis",
   "year": 2025,
+  "q": 2,
   "bpm": 116,
   "file": "045.mp3"
  },
@@ -311,6 +363,7 @@
   "title": "RITMO DE VERAO (SLOWED)",
   "artist": "GXMZ, SEKIMANE & Repsaj",
   "year": 2025,
+  "q": 1,
   "bpm": 83,
   "file": "046.mp3"
  },
@@ -318,6 +371,7 @@
   "title": "MONTAGEM PERIGOSA",
   "artist": "KVRXD, SEKIMANE & dj Samir",
   "year": 2025,
+  "q": 3,
   "bpm": 120,
   "file": "047.mp3"
  },
@@ -325,6 +379,7 @@
   "title": "PASSO BEM SOLTO (Slowed)",
   "artist": "ATLXS",
   "year": 2024,
+  "q": 2,
   "bpm": 116,
   "file": "048.mp3"
  },
@@ -332,6 +387,7 @@
   "title": "MONTAGEM SÓ NA MADRUGADA",
   "artist": "Midnight, NXCLYPSE, Noiprocses & SIXTINAGER",
   "year": 2025,
+  "q": 4,
   "bpm": 130,
   "file": "049.mp3"
  },
@@ -339,6 +395,7 @@
   "title": "MONTAGEM CONTE (Slowed)",
   "artist": "DJ eu4oria, Mxnvra & RezaDead",
   "year": 2025,
+  "q": 2,
   "bpm": 117,
   "file": "050.mp3"
  },
@@ -346,6 +403,7 @@
   "title": "MONTAGEM SANTA FE 2",
   "artist": "qaraqshy & Dj B7 o Piranhão",
   "year": 2025,
+  "q": 4,
   "bpm": 130,
   "file": "051.mp3"
  },
@@ -353,6 +411,7 @@
   "title": "CHINATOWN FUNK",
   "artist": "INFXRNVM & Cape",
   "year": 2025,
+  "q": 4,
   "bpm": 130,
   "file": "052.mp3"
  },
@@ -360,6 +419,7 @@
   "title": "BÉDI (Slowed)",
   "artist": "KXLD",
   "year": 2026,
+  "q": 3,
   "bpm": 100,
   "file": "053.mp3"
  },
@@ -367,6 +427,7 @@
   "title": "TAKA LA DENTRO",
   "artist": "SEKIMANE, shonci & Mc Gw",
   "year": 2026,
+  "q": 1,
   "bpm": 180,
   "file": "054.mp3"
  },
@@ -374,6 +435,7 @@
   "title": "MONTAGEM BLACKOUT (Slowed)",
   "artist": "ALZO, PHONYMANE & Paizo",
   "year": 2026,
+  "q": 1,
   "bpm": 125,
   "file": "055.mp3"
  },
@@ -381,6 +443,7 @@
   "title": "MONTAGEM PEDRUA",
   "artist": "ZXVREN",
   "year": 2026,
+  "q": 2,
   "bpm": 120,
   "file": "056.mp3"
  },
@@ -388,6 +451,7 @@
   "title": "NO BATIDÃO",
   "artist": "ZXKAI & slxughter",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "057.mp3"
  },
@@ -395,6 +459,7 @@
   "title": "NO REPLY",
   "artist": "NTPV, Sei Lean, GodDamn & Phonk King",
   "year": 2025,
+  "q": 3,
   "bpm": 105,
   "file": "058.mp3"
  },
@@ -402,6 +467,7 @@
   "title": "MONTAGEM GUERREIRO (Slowed)",
   "artist": "Avenxir & SUNJI",
   "year": 2026,
+  "q": 2,
   "bpm": 98,
   "file": "059.mp3"
  },
@@ -409,6 +475,7 @@
   "title": "FUNK ABNORMAL (SLOWED)",
   "artist": "DJ V12 & SXID",
   "year": 2026,
+  "q": 1,
   "bpm": 116,
   "file": "060.mp3"
  },
@@ -416,6 +483,7 @@
   "title": "NO BATIDÃO (Slowed)",
   "artist": "ZXKAI & slxughter",
   "year": 2025,
+  "q": 3,
   "bpm": 108,
   "file": "061.mp3"
  },
@@ -423,6 +491,7 @@
   "title": "Raya (Slowed)",
   "artist": "Zericxxn",
   "year": 2026,
+  "q": 3,
   "bpm": 98,
   "file": "062.mp3"
  },
@@ -430,6 +499,7 @@
   "title": "LUNA BALA (Slowed)",
   "artist": "Yb Wasg'ood, Ariis & MC PR",
   "year": 2025,
+  "q": 2,
   "bpm": 110,
   "file": "063.mp3"
  },
@@ -437,6 +507,7 @@
   "title": "LUZ ROJA (Slowed)",
   "artist": "bxkq",
   "year": 2025,
+  "q": 4,
   "bpm": 112,
   "file": "064.mp3"
  },
@@ -444,6 +515,7 @@
   "title": "BREGA DO LOVE (SLOWED)",
   "artist": "Nxxkz, -Prey, Silo & Mc Gw",
   "year": 2026,
+  "q": 2,
   "bpm": 80,
   "file": "065.mp3"
  },
@@ -451,6 +523,7 @@
   "title": "MONTAGEM ELDER (SLOWED)",
   "artist": "dj Samir, Nulteex, John Bis.T & RXDXVIL",
   "year": 2026,
+  "q": 2,
   "bpm": 120,
   "file": "066.mp3"
  },
@@ -458,6 +531,7 @@
   "title": "MONTAGEM UNKNOWN (Slowed)",
   "artist": "AKXNESHIVA, Avenxir & HamiBeats",
   "year": 2026,
+  "q": 1,
   "bpm": 89,
   "file": "067.mp3"
  },
@@ -465,6 +539,7 @@
   "title": "ENTITY.096",
   "artist": "KLEAVE & SXCREDMANE",
   "year": 2026,
+  "q": 3,
   "bpm": 96,
   "file": "068.mp3"
  },
@@ -472,6 +547,7 @@
   "title": "MONTAGEM GLORIA (Slowed)",
   "artist": "Rushex, Avenxir & Montagem",
   "year": 2026,
+  "q": 3,
   "bpm": 98,
   "file": "069.mp3"
  },
@@ -479,6 +555,7 @@
   "title": "FUNK DO BOUNCE (Slowed)",
   "artist": "Ariis",
   "year": 2024,
+  "q": 3,
   "bpm": 110,
   "file": "070.mp3"
  },
@@ -486,6 +563,7 @@
   "title": "BATIDAO FUNK",
   "artist": "ZXKAI, Rezcaze, Mc Kaique SP & KINGXND",
   "year": 2026,
+  "q": 1,
   "bpm": 130,
   "file": "071.mp3"
  },
@@ -493,6 +571,7 @@
   "title": "Funk de Beleza (Slowed)",
   "artist": "Nateki, Scythermane & MC MAYAH",
   "year": 2024,
+  "q": 4,
   "bpm": 106,
   "file": "072.mp3"
  },
@@ -500,13 +579,23 @@
   "title": "SPOOKY",
   "artist": "fennecxx & DJ ALEX",
   "year": 2024,
+  "q": 4,
   "bpm": 130,
   "file": "073.mp3"
+ },
+ {
+  "title": "SPACE! (feat. DRAWMEDEATH) [Super Slowed]",
+  "artist": "NAOMI & DRAWMEDEATH",
+  "year": 2024,
+  "q": 2,
+  "bpm": 105,
+  "file": "074.mp3"
  },
  {
   "title": "Eu Sento Gabu!",
   "artist": "PXLWYSE",
   "year": 2024,
+  "q": 2,
   "bpm": 130,
   "file": "075.mp3"
  },
@@ -514,6 +603,7 @@
   "title": "ÁCIDO III (Slowed)",
   "artist": "UdieNnx & Mc Denny",
   "year": 2025,
+  "q": 4,
   "bpm": 115,
   "file": "076.mp3"
  },
@@ -521,6 +611,7 @@
   "title": "BOUNCE FUNK",
   "artist": "SAPFIR",
   "year": 2025,
+  "q": 1,
   "bpm": 186,
   "file": "077.mp3"
  },
@@ -528,6 +619,7 @@
   "title": "hypnotic (super slowed)",
   "artist": "isq",
   "year": 2024,
+  "q": 2,
   "bpm": 95,
   "file": "078.mp3"
  },
@@ -535,6 +627,7 @@
   "title": "MONTAGEM FEARLESS (Ultra Slowed)",
   "artist": "lirvie, DJ eu4oria, DJ FZ DA ZN, Matra & Matra!",
   "year": 2026,
+  "q": 2,
   "bpm": 86,
   "file": "079.mp3"
  },
@@ -542,6 +635,7 @@
   "title": "FUNK SERENO (SLOWED)",
   "artist": "ICEDMANE & DYSMANE",
   "year": 2026,
+  "q": 1,
   "bpm": 144,
   "file": "080.mp3"
  },
@@ -549,6 +643,7 @@
   "title": "FUNK CRIMINAL (SLOWED)",
   "artist": "ICEDMANE & DYSMANE",
   "year": 2025,
+  "q": 3,
   "bpm": 108,
   "file": "081.mp3"
  },
@@ -556,6 +651,7 @@
   "title": "MONTAGEM CONTAGION (Super Slowed)",
   "artist": "SXXIKSER, weezyrsx, Matra & Matra!",
   "year": 2026,
+  "q": 1,
   "bpm": 106,
   "file": "082.mp3"
  },
@@ -563,6 +659,7 @@
   "title": "Slide da Treme Melódica v2",
   "artist": "DJ FNK & Polaris",
   "year": 2024,
+  "q": 2,
   "bpm": 140,
   "file": "083.mp3"
  },
@@ -570,6 +667,7 @@
   "title": "MONTAGEM SETHRON (Super Slowed)",
   "artist": "SASORIIXPP, Zhanbxqq & DJ Javi26",
   "year": 2026,
+  "q": 1,
   "bpm": 103,
   "file": "084.mp3"
  },
@@ -577,6 +675,7 @@
   "title": "MONTAGEM VOZES TALENTINHO (Super Slowed)",
   "artist": "heapper, DJ JUAN & Mc Luizinho",
   "year": 2025,
+  "q": 3,
   "bpm": 106,
   "file": "085.mp3"
  },
@@ -584,6 +683,7 @@
   "title": "SOL VIBRA (Slowed)",
   "artist": "DJ Zarek, Mc Staff & ΣP",
   "year": 2025,
+  "q": 2,
   "bpm": 115,
   "file": "086.mp3"
  },
@@ -591,6 +691,7 @@
   "title": "ECOS DO ABISMO (Super Slowed)",
   "artist": "Flame Runner & ZIMXN",
   "year": 2025,
+  "q": 1,
   "bpm": 88,
   "file": "087.mp3"
  },
@@ -598,6 +699,7 @@
   "title": "FUNK INFERNAL",
   "artist": "DYGO & Mxng0",
   "year": 2024,
+  "q": 3,
   "bpm": 130,
   "file": "088.mp3"
  },
@@ -605,6 +707,7 @@
   "title": "MADRUGADA",
   "artist": "NCTS",
   "year": 2025,
+  "q": 3,
   "bpm": 130,
   "file": "089.mp3"
  },
@@ -612,6 +715,7 @@
   "title": "MONTAGEM TOMADA (Slowed)",
   "artist": "MXZI",
   "year": 2025,
+  "q": 1,
   "bpm": 109,
   "file": "090.mp3"
  },
@@ -619,6 +723,7 @@
   "title": "MONTAGEM DIREÇÃO (Slowed)",
   "artist": "DJ FKU, Farofinat Beats & dj Samir",
   "year": 2025,
+  "q": 3,
   "bpm": 120,
   "file": "091.mp3"
  },
@@ -626,6 +731,7 @@
   "title": "MONTAGEM ECLIPSE",
   "artist": "DJ FKU",
   "year": 2025,
+  "q": 4,
   "bpm": 135,
   "file": "092.mp3"
  },
@@ -633,6 +739,7 @@
   "title": "X-COOL! (Slowed)",
   "artist": "tienanh109, HDN & MC K3",
   "year": 2025,
+  "q": 3,
   "bpm": 116,
   "file": "093.mp3"
  },
@@ -640,6 +747,7 @@
   "title": "MONTAGEM BUDA (Slowed + Reverb)",
   "artist": "DYGO",
   "year": 2025,
+  "q": 1,
   "bpm": 110,
   "file": "094.mp3"
  },
@@ -647,6 +755,7 @@
   "title": "MONTAGEM DIREÇÃO",
   "artist": "DJ FKU, Farofinat Beats & dj Samir",
   "year": 2025,
+  "q": 3,
   "bpm": 135,
   "file": "095.mp3"
  }
