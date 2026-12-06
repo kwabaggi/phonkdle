@@ -157,21 +157,23 @@ async function lbRender(total){
   const box=$('#lb');if(!box)return;if(!API){box.remove();return}
   const won=(g.pts.song||0)>0;
   box.innerHTML='<h2>Today’s top 3</h2><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>';
-  const paint=top=>{const me=g.lb;
+  const paint=(top,me,count)=>{
     $('#lbl').innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${me&&r.name===me.name&&r.pts===me.pts?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
     const f=$('#lbf');
-    if(me){f.innerHTML=`<p class="mut" style="margin:0">You placed #${me.rank} with ${me.pts} pts.</p>`;return}
+    if(me){f.innerHTML=`<p class="mut" style="margin:0">You’re currently #${me.rank}${count?' of '+count:''} with ${me.pts} pts.</p>`;return}
     if(!won){f.innerHTML='<p class="mut" style="margin:0">Get the song right to join the leaderboard.</p>';return}
     let nm='';try{nm=localStorage.getItem('phonkdle:name')||''}catch(e){}
     f.innerHTML=`<div class="row"><input type="text" id="nm" maxlength="16" placeholder="Your name" value="${esc(nm)}"><button class="pri" id="sn" style="flex:none">Submit score</button></div><p class="mut" id="lbm" style="margin:8px 0 0"></p>`;
     const go=async()=>{const v=$('#nm').value.trim();if(!v)return;const b=$('#sn');b.disabled=true;
       try{try{localStorage.setItem('phonkdle:name',v)}catch(e){}
         const r=await fetch(apiBase()+'/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:dayNum(),cid:cid(),name:v,pts:total})});
-        const j=await r.json();if(!r.ok||!j.ok)throw 0;g.lb={name:j.name,pts:j.pts,rank:j.rank,v:2};save();paint(j.top)}
+        const j=await r.json();if(!r.ok||!j.ok)throw 0;g.lb={name:j.name,pts:j.pts,rank:j.rank,v:2};save();paint(j.top,g.lb,j.total)}
       catch(e){b.disabled=false;$('#lbm').textContent='Couldn’t submit. Try again.'}};
     $('#sn').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};
   };
-  try{const r=await fetch(`${apiBase()}/scores?day=${dayNum()}`);if(!r.ok)throw 0;paint((await r.json()).top)}
+  try{const r=await fetch(`${apiBase()}/scores?day=${dayNum()}&cid=${encodeURIComponent(cid())}`);if(!r.ok)throw 0;const j=await r.json();
+    if(j.me!==undefined){g.lb=j.me?{...j.me,v:2}:null;save()}
+    paint(j.top,g.lb,j.total)}
   catch(e){$('#lbl').textContent='Leaderboard unavailable right now.'}
 }
 function setup(msg='',retry=0){
