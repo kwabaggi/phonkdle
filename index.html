@@ -97,13 +97,30 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .lbr{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .lbr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr em{font-style:normal;font-weight:800;color:var(--acc)}
 .lbr.me{border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.35)}
+/* ---------- profile ---------- */
+.bar{display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.bar button{padding:8px 14px;font-size:14px;border-radius:99px}
+#prof{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+#prof.hid{display:none}
+.sheet{width:min(520px,100%);max-height:88vh;overflow-y:auto;margin:0;background:var(--bg2)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph button{padding:6px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stats div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-size:20px}.stats span{font-size:11px;color:var(--mut)}
+.sheet h3{margin:16px 0 0;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
+.hrow span{display:block;font-size:13px;color:var(--mut)}.hrow em{font-style:normal;font-weight:800;color:var(--acc)}
+.bd{padding:2px 12px 6px;font-size:14px}.bd.hid{display:none}
 @media(prefers-reduced-motion:reduce){.grid,.st,.sk,.marq div,h1::before,h1::after,.play,.cw{animation:none}}
 </style>
 </head>
 <body>
 <div class="deco"><div class="grid"></div><div class="sk" style="top:12%;left:4%;font-size:90px">☠</div><div class="sk" style="top:58%;right:5%;font-size:120px;animation-delay:-5s">☠</div><div class="sk" style="top:30%;right:12%;font-size:60px;animation-delay:-3s">🔔</div><div class="sk" style="top:75%;left:8%;font-size:70px;animation-delay:-8s">🔔</div><div class="st" style="top:22%;animation-delay:0s"></div><div class="st" style="top:46%;animation-delay:2.2s"></div><div class="st" style="top:70%;animation-delay:4s"></div><div class="scan"></div></div><canvas id="fx"></canvas><div id="cel"></div>
 <div class="marq"><div>PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
+<div id="prof" class="hid"></div>
 <div class="app">
+  <div id="bar" class="bar"></div>
   <h1 data-t="PHONKDLE">PHONKDLE</h1>
   <p class="sub">Name that cowbell</p>
   <div id="view"></div>
@@ -157,24 +174,108 @@ async function lbRender(total){
   const box=$('#lb');if(!box)return;if(!API){box.remove();return}
   const won=(g.pts.song||0)>0;
   box.innerHTML='<h2>Today’s top 3</h2><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>';
-  const paint=(top,me,count)=>{
-    $('#lbl').innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${me&&r.name===me.name&&r.pts===me.pts?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
+  const paint=(top,lbMe,count)=>{
+    $('#lbl').innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${lbMe&&r.name===lbMe.name&&r.pts===lbMe.pts?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
     const f=$('#lbf');
-    if(me){f.innerHTML=`<p class="mut" style="margin:0">You’re currently #${me.rank}${count?' of '+count:''} with ${me.pts} pts.</p>`;return}
+    if(lbMe){f.innerHTML=`<p class="mut" style="margin:0">You’re currently #${lbMe.rank}${count?' of '+count:''} with ${lbMe.pts} pts.</p>`;return}
     if(!won){f.innerHTML='<p class="mut" style="margin:0">Get the song right to join the leaderboard.</p>';return}
-    let nm='';try{nm=localStorage.getItem('phonkdle:name')||''}catch(e){}
-    f.innerHTML=`<div class="row"><input type="text" id="nm" maxlength="16" placeholder="Your name" value="${esc(nm)}"><button class="pri" id="sn" style="flex:none">Submit score</button></div><p class="mut" id="lbm" style="margin:8px 0 0"></p>`;
+    let nm='';try{nm=localStorage.getItem('phonkdle:name')||''}catch(e){}if(sess)nm=(me&&me.username)||sess.name;
+    f.innerHTML=`<div class="row"><input type="text" id="nm" maxlength="16" placeholder="${sess?'Choose a username':'Your name'}" value="${esc(nm)}"><button class="pri" id="sn" style="flex:none">Submit score</button></div><p class="mut" id="lbm" style="margin:8px 0 0"></p>`;
     const go=async()=>{const v=$('#nm').value.trim();if(!v)return;const b=$('#sn');b.disabled=true;
       try{try{localStorage.setItem('phonkdle:name',v)}catch(e){}
-        const r=await fetch(apiBase()+'/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:dayNum(),cid:cid(),name:v,pts:total})});
+        if(sess&&v!==((me&&me.username)||'')){ // signed-in players appear under their username; set it first
+          const ur=await fetch(apiBase()+'/username',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({name:v})});
+          if(ur.status===409){b.disabled=false;$('#lbm').textContent='That username is taken. Pick another.';return}
+          if(ur.status===400){b.disabled=false;$('#lbm').textContent='Use 2–16 letters, numbers, spaces, _ . or -';return}
+          if(!ur.ok)throw 0;me=await ur.json();renderBar()}
+        const r=await fetch(apiBase()+'/score',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({day:dayNum(),cid:cid(),name:v,pts:total})});
         const j=await r.json();if(!r.ok||!j.ok)throw 0;g.lb={name:j.name,pts:j.pts,rank:j.rank,v:2};save();paint(j.top,g.lb,j.total)}
       catch(e){b.disabled=false;$('#lbm').textContent='Couldn’t submit. Try again.'}};
     $('#sn').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};
   };
-  try{const r=await fetch(`${apiBase()}/scores?day=${dayNum()}&cid=${encodeURIComponent(cid())}`);if(!r.ok)throw 0;const j=await r.json();
+  try{const r=await fetch(`${apiBase()}/scores?day=${dayNum()}&cid=${encodeURIComponent(cid())}`,{headers:authH()});if(!r.ok)throw 0;const j=await r.json();
     if(j.me!==undefined){g.lb=j.me?{...j.me,v:2}:null;save()}
     paint(j.top,g.lb,j.total)}
   catch(e){$('#lbl').textContent='Leaderboard unavailable right now.'}
+}
+/* ---------- accounts, streaks, history ---------- */
+const GCID='1081427706865-voqoi90bid9hpe6h5op7t4cubk19ro6m.apps.googleusercontent.com'; // Google OAuth client ID from Google Cloud Console (leave empty to hide sign-in)
+let sess=null,me=null;
+try{sess=JSON.parse(localStorage.getItem('phonkdle:sess'))}catch(e){}
+const authH=()=>sess?{Authorization:'Bearer '+sess.token}:{};
+const lget=()=>{try{return JSON.parse(localStorage.getItem('phonkdle:hist'))||[]}catch(e){return[]}};
+const lset=a=>{try{localStorage.setItem('phonkdle:hist',JSON.stringify(a.slice(0,400)))}catch(e){}};
+const pj=x=>{if(x&&typeof x==='object')return x;try{return JSON.parse(x)||{}}catch(e){return{}}};
+function statsOf(rows){const days=rows.map(r=>r.day).sort((a,b)=>b-a);let streak=0;
+  if(days.length&&days[0]>=dayNum()-1){streak=1;for(let i=1;i<days.length&&days[i]===days[i-1]-1;i++)streak++}
+  let best=0,run=0;days.forEach((d,i)=>{run=i&&d===days[i-1]-1?run+1:1;if(run>best)best=run});
+  return{streak,best,played:rows.length}}
+const dname=()=>sess?((me&&me.username)||sess.name):'';
+const myStats=()=>sess&&me?me:{...statsOf(lget()),history:lget()};
+function renderBar(){const b=$('#bar');if(!b)return;const st=myStats(),canIn=GCID&&API;
+  b.innerHTML=`<button id="pb">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}${!sess&&canIn?' · Sign in':''}</button>`;$('#pb').onclick=openProfile}
+function openProfile(){
+  const p=$('#prof');p.classList.remove('hid');
+  const st=myStats(),rows=[...(st.history||[])].sort((a,b)=>b.day-a.day);
+  const avg=rows.length?Math.round(rows.reduce((a,r)=>a+r.pts,0)/rows.length):0;
+  const dl=d=>new Date(d*864e5).toLocaleDateString(undefined,{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
+  p.innerHTML=`<div class="card sheet"><div class="ph"><h2 style="margin:0">${sess?esc(dname()):'Your stats'}</h2><button id="px" aria-label="Close">✕</button></div>
+  <div class="stats"><div><b>🔥 ${st.streak}</b><span>day streak</span></div><div><b>${st.best}</b><span>best streak</span></div><div><b>${st.played}</b><span>played</span></div><div><b>${avg}</b><span>avg pts</span></div></div>
+  ${sess?`<div class="row" style="margin-bottom:6px"><input type="text" id="un" maxlength="16" placeholder="Choose a username" value="${esc(me&&me.username||'')}"><button class="pri" id="us" style="flex:none">Save</button></div><p class="mut" style="margin:0 0 6px">This is the name shown on the leaderboard.</p>`:''}
+  ${sess?'':GCID&&API?'<p class="mut" style="margin:0 0 10px">Sign in to keep your streak and past scores on every device.</p><div id="gbtn"></div>':'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
+  <p class="mut" id="pmsg" style="margin:8px 0 0;color:var(--warn)"></p>
+  <h3>Past scores</h3>
+  ${rows.length?rows.map(r=>{const l=pj(r.state).log||[];return `<div class="hrow" data-d="${r.day}"><div><b>${dl(r.day)}</b><span>${esc(r.title)}</span></div><em>${r.pts}</em></div><div class="bd hid" id="bd${r.day}">${l.map(x=>`<div class="res"><span>${esc(x[0])}</span><span class="mut">${esc(x[1])}</span><b>${x[2]}</b></div>`).join('')}</div>`}).join(''):'<p class="mut">No finished games yet. Today’s will show up here.</p>'}
+  ${sess?'<button id="so" style="margin-top:14px">Sign out</button>':''}</div>`;
+  const close=()=>p.classList.add('hid');
+  $('#px').onclick=close;p.onclick=e=>{if(e.target===p)close()};
+  p.querySelectorAll('.hrow').forEach(r=>r.onclick=()=>$('#bd'+r.dataset.d).classList.toggle('hid'));
+  if($('#so'))$('#so').onclick=()=>signOut();
+  if($('#us')){const saveName=async()=>{const v=$('#un').value.trim(),m=$('#pmsg');m.style.color='var(--warn)';
+    try{const r=await fetch(apiBase()+'/username',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({name:v})});
+      if(r.status===409){m.textContent='That username is taken.';return}
+      if(r.status===400){m.textContent='Use 2–16 letters, numbers, spaces, _ . or -';return}
+      if(!r.ok)throw 0;me=await r.json();renderBar();p.querySelector('h2').textContent=dname();m.style.color='var(--ok)';m.textContent='Saved ✓'}
+    catch(e){m.textContent='Couldn’t save. Try again.'}};
+    $('#us').onclick=saveName;$('#un').onkeydown=e=>{if(e.key==='Enter')saveName()}}
+  if(!sess&&window.google&&google.accounts&&$('#gbtn')){try{google.accounts.id.renderButton($('#gbtn'),{theme:'filled_black',size:'large',shape:'pill',width:260})}catch(e){}}
+}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#prof').classList.add('hid')});
+function signOut(){sess=null;me=null;try{localStorage.removeItem('phonkdle:sess')}catch(e){}renderBar();if(!$('#prof').classList.contains('hid'))openProfile()}
+function loadGIS(){if(!GCID||!API)return;const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+  sc.onload=()=>{try{google.accounts.id.initialize({client_id:GCID,callback:onCred});if(!$('#prof').classList.contains('hid'))openProfile()}catch(e){}};document.head.appendChild(sc)}
+async function onCred(resp){
+  try{const r=await fetch(apiBase()+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
+    const j=await r.json();if(!r.ok||!j.token)throw 0;
+    sess={token:j.token,name:j.name};try{localStorage.setItem('phonkdle:sess',JSON.stringify(sess))}catch(e){}
+    await refreshMe();
+  }catch(e){const m=$('#pmsg');if(m)m.textContent='Sign-in failed. Try again.'}
+}
+async function pushPlay(x){const r=await fetch(apiBase()+'/play',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify(x)});
+  if(r.status===401){signOut();return false}if(r.ok){me=await r.json();return true}return false}
+async function refreshMe(){
+  if(!sess||!API)return;
+  try{const r=await fetch(apiBase()+'/me',{headers:authH()});
+    if(r.status===401)return signOut();
+    if(!r.ok)return;me=await r.json();
+    const have=new Set(me.history.map(x=>x.day));
+    for(const x of lget().filter(x=>!have.has(x.day)).slice(0,60)){if(!(await pushPlay(x)))break}
+    const t=me&&me.history.find(x=>x.day===dayNum());
+    if(t&&g&&g.stage!=='end'&&songs.length){const s=dailySong();if(s.title===t.title)adopt(t,s)}
+  }catch(e){}
+  renderBar();if(!$('#prof').classList.contains('hid'))openProfile();
+}
+function adopt(t,s){ // today's finished game from another device
+  const st=pj(t.state),stages=['main','artist'];if(s.year)stages.push('year');if(s.bpm)stages.push('bpm');
+  g={song:s,n:st.n||0,hist:(st.hist||[]).map(k=>k?{skip:1}:{t:'?'}),stage:'end',stages,pts:st.pts||{},log:st.log||[],miss:0,list:[],lost:st.lost?1:0,synced:1};
+  save();view();
+}
+async function recordPlay(){
+  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),day=dayNum();
+  const entry={day,pts:total,title:g.song.title,state:{pts:g.pts,log:g.log,n:g.n,lost:g.lost?1:0,hist:g.hist.map(h=>h.skip?1:0)}};
+  const h=lget();if(!h.some(x=>x.day===day)){h.push(entry);h.sort((a,b)=>b.day-a.day);lset(h)}
+  renderBar();
+  if(sess&&API&&await pushPlay(entry)){g.synced=1;save();renderBar()}
 }
 function setup(msg='',retry=0){
   V.innerHTML=`<div class="card reveal"><h2>Guess the track</h2>
@@ -191,7 +292,7 @@ async function loadClips(){
     const j=await r.json();
     songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,file:{url:'clips/'+encodeURIComponent(x.file)}}));
     if(songs.length<4)throw new Error('need at least 4 songs');
-    next();
+    next();refreshMe();
   }catch(e){console.error(e);setup('Couldn’t load the playlist ('+(e&&e.message||e)+'). Check your connection and try again.',1)}
 }
 /* ---------- audio ---------- */
@@ -305,10 +406,11 @@ function end(){
   stop();
   const tick=()=>{const e=$('#cd');if(!e)return clearInterval(cdT);const n=new Date(),t=Math.max(0,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000|0;
     e.textContent=pad(t/3600|0)+':'+pad(t%3600/60|0)+':'+pad(t%60);if(t<=0){clearInterval(cdT);next()}};
+  if(!g.synced)recordPlay();
   lbRender(total);tick();cdT=setInterval(tick,1000);
   $('#sh').onclick=async e=>{try{await navigator.clipboard.writeText(share);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}};
 }
-setup();
+renderBar();loadGIS();setup();
 </script>
 </body>
 </html>
