@@ -113,11 +113,12 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .hrow span{display:block;font-size:13px;color:var(--mut)}.hrow em{font-style:normal;font-weight:800;color:var(--acc)}
 .bd{padding:2px 12px 6px;font-size:14px}.bd.hid{display:none}
 @media(prefers-reduced-motion:reduce){.grid,.st,.sk,.marq div,h1::before,h1::after,.play,.cw{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="deco"><div class="grid"></div><div class="sk" style="top:12%;left:4%;font-size:90px">☠</div><div class="sk" style="top:58%;right:5%;font-size:120px;animation-delay:-5s">☠</div><div class="sk" style="top:30%;right:12%;font-size:60px;animation-delay:-3s">🔔</div><div class="sk" style="top:75%;left:8%;font-size:70px;animation-delay:-8s">🔔</div><div class="st" style="top:22%;animation-delay:0s"></div><div class="st" style="top:46%;animation-delay:2.2s"></div><div class="st" style="top:70%;animation-delay:4s"></div><div class="scan"></div></div><canvas id="fx"></canvas><div id="cel"></div>
-<div class="marq"><div>PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
+<div class="marq"><div>PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ BRASIL ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ BRASIL ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
 <div id="prof" class="hid"></div>
 <div class="app">
   <div id="bar" class="bar"></div>
@@ -213,7 +214,7 @@ function statsOf(rows){const days=rows.map(r=>r.day).sort((a,b)=>b-a);let streak
 const dname=()=>sess?((me&&me.username)||sess.name):'';
 const myStats=()=>sess&&me?me:{...statsOf(lget()),history:lget()};
 function renderBar(){const b=$('#bar');if(!b)return;const st=myStats(),canIn=GCID&&API;
-  b.innerHTML=`<button id="pb">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}${!sess&&canIn?' · Sign in':''}</button>`;$('#pb').onclick=openProfile}
+  b.innerHTML=`<button id="pb" style="padding: 15px 30px; font-size: 18px;">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}${!sess&&canIn?' · Sign in':''}</button>`;$('#pb').onclick=openProfile}
 function openProfile(){
   const p=$('#prof');p.classList.remove('hid');
   const st=myStats(),rows=[...(st.history||[])].sort((a,b)=>b.day-a.day);
