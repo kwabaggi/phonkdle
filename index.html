@@ -94,7 +94,8 @@ button.pri{box-shadow:0 0 22px rgba(255,46,99,.4)}
 @keyframes cg{0%{transform:translate(0)}33%{transform:translate(-4px,2px);text-shadow:-5px 0 var(--cy),5px 0 var(--acc),0 0 40px var(--acc)}66%{transform:translate(4px,-2px)}}
 .ct{margin-top:10px;font:800 clamp(16px,5vw,26px) system-ui;color:#fff;text-shadow:0 0 18px var(--acc2)}
 select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;flex:1;min-width:130px}select:focus{outline:2px solid var(--acc2);outline-offset:1px}
-.lbr{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.lbscroll{max-height:380px;overflow-y:auto;position:relative;padding-right:4px}
+.lbr{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .lbr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr em{font-style:normal;font-weight:800;color:var(--acc)}
 .lbr.me{border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.35)}
 /* ---------- cover round ---------- */
@@ -192,9 +193,12 @@ const cid=()=>{try{let c=localStorage.getItem('phonkdle:cid');if(!c){c=crypto.ra
 async function lbRender(total){
   const box=$('#lb');if(!box)return;if(!API){box.remove();return}
   const won=(g.pts.song||0)>0;
-  box.innerHTML='<h2>Today’s top 3</h2><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>';
+  box.innerHTML='<h2>Today’s leaderboard</h2><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>';
   const paint=(top,lbMe,count)=>{
-    $('#lbl').innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${lbMe&&r.name===lbMe.name&&r.pts===lbMe.pts?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
+    const L=$('#lbl');
+    L.innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${lbMe&&i+1===lbMe.rank?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
+    L.classList.toggle('lbscroll',top.length>6);
+    const mine=L.querySelector('.me');if(mine&&top.length>6)L.scrollTop=Math.max(0,mine.offsetTop-90);
     const f=$('#lbf');
     if(lbMe){f.innerHTML=`<p class="mut" style="margin:0">You’re currently #${lbMe.rank}${count?' of '+count:''} with ${lbMe.pts} pts.</p>`;return}
     if(!won){f.innerHTML='<p class="mut" style="margin:0">Get the song right to join the leaderboard.</p>';return}
@@ -323,7 +327,7 @@ function setup(msg='',retry=0){
 async function loadClips(){
   try{
     const r=await fetch('clips/playlist.json',{cache:'no-cache'});
-    if(!r.ok)throw new Error('playlist.json '+r.status);
+    if(!r.ok)throw new Error('playlist.json '+r.status+' at '+r.url);
     const j=await r.json();
     songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,cover:x.cover||'',file:{url:'clips/'+encodeURIComponent(x.file)}}));
     if(songs.length<4)throw new Error('need at least 4 songs');
