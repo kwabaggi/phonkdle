@@ -97,9 +97,28 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .lbr{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .lbr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr em{font-style:normal;font-weight:800;color:var(--acc)}
 .lbr.me{border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.35)}
+/* ---------- cover round ---------- */
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.cv{padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;border:2px solid var(--line);background:#000;display:block}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cv:hover{border-color:var(--acc);transform:scale(1.03)}
+.cv.ok{border-color:var(--ok);box-shadow:0 0 20px rgba(46,229,157,.65)}
+.cv.bad{border-color:var(--bad)}
+.cv:disabled{opacity:.35;pointer-events:none}
+.cvbig{display:block;width:min(240px,62%);aspect-ratio:1;object-fit:cover;border-radius:16px;margin:0 auto 14px;box-shadow:0 0 34px rgba(255,46,99,.5),0 0 0 2px rgba(255,255,255,.14)}
 /* ---------- profile ---------- */
-.bar{display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
 .bar button{padding:8px 14px;font-size:14px;border-radius:99px}
+#gbar{display:flex}
+.gw{position:relative;width:260px;height:44px;flex:none}
+.gw .gbtn{width:100%;height:100%;justify-content:center;padding:0 14px;font-size:16px}
+.gw .govl{position:absolute;left:0;top:0;width:260px;height:44px;overflow:hidden;opacity:.01;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--acc);padding:12px 18px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;box-shadow:0 0 24px rgba(255,46,99,.35)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.gbtn,.bar .gbtn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;font-size:16px;font-weight:600;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:99px;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.gbtn:hover{background:#f6f8fc;border-color:#dadce0}
+.gbtn svg{flex:none}
+#gbtn{display:flex;justify-content:center;margin:4px 0 6px;min-height:44px}
 #prof{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
 #prof.hid{display:none}
 .sheet{width:min(520px,100%);max-height:88vh;overflow-y:auto;margin:0;background:var(--bg2)}
@@ -113,21 +132,20 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .hrow span{display:block;font-size:13px;color:var(--mut)}.hrow em{font-style:normal;font-weight:800;color:var(--acc)}
 .bd{padding:2px 12px 6px;font-size:14px}.bd.hid{display:none}
 @media(prefers-reduced-motion:reduce){.grid,.st,.sk,.marq div,h1::before,h1::after,.play,.cw{animation:none}}
-
 </style>
 </head>
 <body>
 <div class="deco"><div class="grid"></div><div class="sk" style="top:12%;left:4%;font-size:90px">☠</div><div class="sk" style="top:58%;right:5%;font-size:120px;animation-delay:-5s">☠</div><div class="sk" style="top:30%;right:12%;font-size:60px;animation-delay:-3s">🔔</div><div class="sk" style="top:75%;left:8%;font-size:70px;animation-delay:-8s">🔔</div><div class="st" style="top:22%;animation-delay:0s"></div><div class="st" style="top:46%;animation-delay:2.2s"></div><div class="st" style="top:70%;animation-delay:4s"></div><div class="scan"></div></div><canvas id="fx"></canvas><div id="cel"></div>
-<div class="marq"><div>PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ BRASIL ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ VIRTUE ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ BRASIL ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
+<div class="marq"><div>PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
 <div id="prof" class="hid"></div>
 <div class="app">
   <div id="bar" class="bar"></div>
   <h1 data-t="PHONKDLE">PHONKDLE</h1>
-  <p class="sub">Name that cowbell to signal your virtue</p>
+  <p class="sub">Name that cowbell</p>
   <div id="view"></div>
 </div>
 <script>
-const L=[.5,1,2,4,7,12], SONGP=[1000,850,700,550,400,250],ARTP=[200,100],YEARP=[200,120,40],BPMP=[200,120,40]; // 1000 + 200 + 200 + 200 = 1600 max
+const L=[.5,1,2,4,7,12], SONGP=[800,650,500,400,300,200],COVP=[200,100],ARTP=[200,100],YEARP=[200,120,40],BPMP=[200,120,40]; // 800 + 4 x 200 = 1600 max
 const DEMO=[["Neon Favela","Aria Vox",2022,140,1],["Ghost Drift","Kairo 9",2021,150,1.06],["Midnight Montagem","DJ Sombra",2023,130,.94],["Asphalt Prayer","Velho Kai",2020,160,1.12],["Cowbell Cathedral","MC Eclipse & Rua",2024,145,.89],["Turbo Lullaby","Noxx",2019,135,1.19],["Vapor Tokyo","Luma Drift",2022,155,1],["Cinder Run","Hex Valdez",2023,128,1.26]];
 let auto=1;
 let songs=[],files=[],g=null,ctx=null,src=null,raf=0,last=-1;
@@ -158,7 +176,7 @@ function fxLoop(){
   fxr=P.length?requestAnimationFrame(fxLoop):0;if(!P.length)fc.clearRect(0,0,fx.width,fx.height);
 }
 /* ---------- one puzzle a day ---------- */
-const SK='phonkdle:v2';
+const SK='phonkdle:v3';
 const pad=x=>String(x).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -213,8 +231,21 @@ function statsOf(rows){const days=rows.map(r=>r.day).sort((a,b)=>b-a);let streak
   return{streak,best,played:rows.length}}
 const dname=()=>sess?((me&&me.username)||sess.name):'';
 const myStats=()=>sess&&me?me:{...statsOf(lget()),history:lget()};
+const G_LOGO='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+let gisReady=false;
+const gOpts=w=>({theme:'outline',size:'large',text:'signin_with',shape:'pill',logo_alignment:'left',width:w});
+const gWidget=()=>`<div class="gw"><button type="button" class="gbtn gfb" aria-label="Sign in with Google">${G_LOGO}<span>Sign in with Google</span></button><div class="govl"></div></div>`;
+function mountG(root){ // the visible button is ours (so the words are always there); Google's real button sits invisibly on top and takes the click
+  root.querySelectorAll('.gw').forEach(w=>{const ov=w.querySelector('.govl'),fb=w.querySelector('.gfb');
+    if(gisReady){try{ov.innerHTML='';google.accounts.id.renderButton(ov,gOpts(260));return}catch(e){}}
+    ov.remove();fb.onclick=()=>toast('Google sign-in is still loading, or an ad blocker is blocking it. Wait a moment or turn it off for this site, then try again.')})}
+let toastT=0;
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}
+  t.textContent=m;t.className='show';clearTimeout(toastT);toastT=setTimeout(()=>{t.className=''},4500)}
 function renderBar(){const b=$('#bar');if(!b)return;const st=myStats(),canIn=GCID&&API;
-  b.innerHTML=`<button id="pb" style="padding: 15px 30px; font-size: 18px;">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}${!sess&&canIn?' · Sign in':''}</button>`;$('#pb').onclick=openProfile}
+  if(sess||!canIn)b.innerHTML=`<span></span><button id="pb">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}</button>`;
+  else b.innerHTML=`<button id="pb">🔥 ${st.streak}</button>${gWidget()}`;
+  $('#pb').onclick=openProfile;mountG(b)}
 function openProfile(){
   const p=$('#prof');p.classList.remove('hid');
   const st=myStats(),rows=[...(st.history||[])].sort((a,b)=>b.day-a.day);
@@ -223,7 +254,7 @@ function openProfile(){
   p.innerHTML=`<div class="card sheet"><div class="ph"><h2 style="margin:0">${sess?esc(dname()):'Your stats'}</h2><button id="px" aria-label="Close">✕</button></div>
   <div class="stats"><div><b>🔥 ${st.streak}</b><span>day streak</span></div><div><b>${st.best}</b><span>best streak</span></div><div><b>${st.played}</b><span>played</span></div><div><b>${avg}</b><span>avg pts</span></div></div>
   ${sess?`<div class="row" style="margin-bottom:6px"><input type="text" id="un" maxlength="16" placeholder="Choose a username" value="${esc(me&&me.username||'')}"><button class="pri" id="us" style="flex:none">Save</button></div><p class="mut" style="margin:0 0 6px">This is the name shown on the leaderboard.</p>`:''}
-  ${sess?'':GCID&&API?'<p class="mut" style="margin:0 0 10px">Sign in to keep your streak and past scores on every device.</p><div id="gbtn"></div>':'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
+  ${sess?'':GCID&&API?'<p class="mut" style="margin:0 0 10px">Sign in with your Google account to keep your streak and past scores on every device. We only use your Google name and ID to save your progress.</p><div id="gbtn">${gWidget()}</div>':'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
   <p class="mut" id="pmsg" style="margin:8px 0 0;color:var(--warn)"></p>
   <h3>Past scores</h3>
   ${rows.length?rows.map(r=>{const l=pj(r.state).log||[];return `<div class="hrow" data-d="${r.day}"><div><b>${dl(r.day)}</b><span>${esc(r.title)}</span></div><em>${r.pts}</em></div><div class="bd hid" id="bd${r.day}">${l.map(x=>`<div class="res"><span>${esc(x[0])}</span><span class="mut">${esc(x[1])}</span><b>${x[2]}</b></div>`).join('')}</div>`}).join(''):'<p class="mut">No finished games yet. Today’s will show up here.</p>'}
@@ -239,18 +270,20 @@ function openProfile(){
       if(!r.ok)throw 0;me=await r.json();renderBar();p.querySelector('h2').textContent=dname();m.style.color='var(--ok)';m.textContent='Saved ✓'}
     catch(e){m.textContent='Couldn’t save. Try again.'}};
     $('#us').onclick=saveName;$('#un').onkeydown=e=>{if(e.key==='Enter')saveName()}}
-  if(!sess&&window.google&&google.accounts&&$('#gbtn')){try{google.accounts.id.renderButton($('#gbtn'),{theme:'filled_black',size:'large',shape:'pill',width:260})}catch(e){}}
+  if(!sess)mountG(p);
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#prof').classList.add('hid')});
 function signOut(){sess=null;me=null;try{localStorage.removeItem('phonkdle:sess')}catch(e){}renderBar();if(!$('#prof').classList.contains('hid'))openProfile()}
 function loadGIS(){if(!GCID||!API)return;const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
-  sc.onload=()=>{try{google.accounts.id.initialize({client_id:GCID,callback:onCred});if(!$('#prof').classList.contains('hid'))openProfile()}catch(e){}};document.head.appendChild(sc)}
+  sc.onload=()=>{try{google.accounts.id.initialize({client_id:GCID,callback:onCred});gisReady=true;renderBar();if(!$('#prof').classList.contains('hid'))openProfile()}catch(e){}};document.head.appendChild(sc)}
 async function onCred(resp){
   try{const r=await fetch(apiBase()+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
-    const j=await r.json();if(!r.ok||!j.token)throw 0;
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.token)throw new Error(j.error||('HTTP '+r.status));
     sess={token:j.token,name:j.name};try{localStorage.setItem('phonkdle:sess',JSON.stringify(sess))}catch(e){}
+    renderBar();toast('Signed in as '+j.name);
+    if(!$('#prof').classList.contains('hid'))openProfile();
     await refreshMe();
-  }catch(e){const m=$('#pmsg');if(m)m.textContent='Sign-in failed. Try again.'}
+  }catch(e){toast('Sign-in failed ('+(e&&e.message||e)+'). Please try again.')}
 }
 async function pushPlay(x){const r=await fetch(apiBase()+'/play',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify(x)});
   if(r.status===401){signOut();return false}if(r.ok){me=await r.json();return true}return false}
@@ -258,7 +291,8 @@ async function refreshMe(){
   if(!sess||!API)return;
   try{const r=await fetch(apiBase()+'/me',{headers:authH()});
     if(r.status===401)return signOut();
-    if(!r.ok)return;me=await r.json();
+    if(!r.ok){toast('Signed in, but your stats couldn’t load (server error '+r.status+').');return}
+    me=await r.json();
     const have=new Set(me.history.map(x=>x.day));
     for(const x of lget().filter(x=>!have.has(x.day)).slice(0,60)){if(!(await pushPlay(x)))break}
     const t=me&&me.history.find(x=>x.day===dayNum());
@@ -267,7 +301,7 @@ async function refreshMe(){
   renderBar();if(!$('#prof').classList.contains('hid'))openProfile();
 }
 function adopt(t,s){ // today's finished game from another device
-  const st=pj(t.state),stages=['main','artist'];if(s.year)stages.push('year');if(s.bpm)stages.push('bpm');
+  const st=pj(t.state),stages=stagesFor(s);
   g={song:s,n:st.n||0,hist:(st.hist||[]).map(k=>k?{skip:1}:{t:'?'}),stage:'end',stages,pts:st.pts||{},log:st.log||[],miss:0,list:[],lost:st.lost?1:0,synced:1};
   save();view();
 }
@@ -280,7 +314,7 @@ async function recordPlay(){
 }
 function setup(msg='',retry=0){
   V.innerHTML=`<div class="card reveal"><h2>Guess the track</h2>
-  <p class="mut">One new song every day. Six snippets, getting longer each time. Name the song, then go for the bonus round: artist, release quarter and BPM.</p>
+  <p class="mut">One new song every day. Six snippets, getting longer each time. Name the song, then go for the bonus rounds: cover art, artist, release quarter and BPM.</p>
   <p class="mut" id="msg" style="color:${retry?'var(--warn)':'var(--mut)'}">${esc(msg||'Loading the playlist…')}</p>
   ${retry?'<button class="pri" id="rt">Try again</button>':''}</div>`;
   if(retry)$('#rt').onclick=()=>{setup();loadClips()};
@@ -291,7 +325,7 @@ async function loadClips(){
     const r=await fetch('clips/playlist.json',{cache:'no-cache'});
     if(!r.ok)throw new Error('playlist.json '+r.status);
     const j=await r.json();
-    songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,file:{url:'clips/'+encodeURIComponent(x.file)}}));
+    songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,cover:x.cover||'',file:{url:'clips/'+encodeURIComponent(x.file)}}));
     if(songs.length<4)throw new Error('need at least 4 songs');
     next();refreshMe();
   }catch(e){console.error(e);setup('Couldn’t load the playlist ('+(e&&e.message||e)+'). Check your connection and try again.',1)}
@@ -323,14 +357,17 @@ async function play(len){
 }
 
 /* ---------- game ---------- */
+function stagesFor(s){const st=['main'];
+  if(s.cover&&new Set(songs.map(x=>x.cover).filter(Boolean)).size>=6)st.push('cover');
+  st.push('artist');if(s.year)st.push('year');if(s.bpm)st.push('bpm');return st}
 function next(){
   stop();const s=dailySong(),o=loadSave();
   if(o&&o.t===s.title)g={...o.g,song:s};
-  else{const stages=['main','artist'];if(s.year)stages.push('year');if(s.bpm)stages.push('bpm');
+  else{const stages=stagesFor(s);
     g={song:s,n:0,hist:[],stage:'main',stages,pts:{},log:[],miss:0,list:[]}}
   buf(s).catch(()=>{});view();
 }
-const chips=()=>`<div class="chips">${g.stages.map(x=>`<span class="chip ${g.stage===x?'on':g.pts[x]!==undefined?'done':''}">${{main:'Song',artist:'Artist',year:'Release',bpm:'BPM'}[x]}</span>`).join('')}</div>`;
+const chips=()=>`<div class="chips">${g.stages.map(x=>`<span class="chip ${g.stage===x?'on':g.pts[x]!==undefined?'done':''}">${{main:'Song',cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[x]}</span>`).join('')}</div>`;
 function view(){
   if(g.stage==='main')return main();if(g.stage==='end')return end();bonus();
 }
@@ -359,12 +396,16 @@ function main(){
   function advance(){if(g.hist.length>=6){g.pts.song=0;g.log.push(['Song','✗',0]);g.lost=1;g.stage='end';stop();return view()}
     g.n=g.hist.length;main();play(L[g.n])}
 }
-function reveal(){return `<div class="card reveal"><div class="mut">It’s</div><div class="t">${esc(g.song.title)}</div><div class="mut">${esc(g.song.artist||'')}</div></div>`}
+function reveal(){return `<div class="card reveal">${g.song.cover?`<img class="cvbig" src="clips/${g.song.cover}" alt="Cover art for ${esc(g.song.title)}">`:''}<div class="mut">It’s</div><div class="t">${esc(g.song.title)}</div><div class="mut">${esc(g.song.artist||'')}</div></div>`}
 function bonus(){
   clearInterval(cdT);save();
   const st=g.stage;g.tries=g.tries||0;
   let body='';
-  if(st==='artist'){
+  if(st==='cover'){
+    if(!g.copts){const pool=[...new Set(songs.map(x=>x.cover).filter(c=>c&&c!==g.song.cover))].sort(()=>Math.random()-.5);
+      g.copts=[g.song.cover,...pool.slice(0,5)].sort(()=>Math.random()-.5);g.cwrong=[]}
+    body=`<h2>Which cover is it?</h2><p class="mut">Pick the cover art for this song. Two misses and it’s over.</p><div class="covers">${g.copts.map((c,i)=>`<button class="cv ${g.cwrong.includes(i)?'bad':''}" data-i="${i}" ${g.cwrong.includes(i)?'disabled':''} aria-label="Cover option ${i+1}"><img src="clips/${c}" alt="" draggable="false"></button>`).join('')}</div>`;
+  }else if(st==='artist'){
     if(!g.opts){const s=g.song,ts=a=>a.toLowerCase().split(/\s*(?:,|&|feat\.?|ft\.?|x|and)\s+/);
       const mine=ts(s.artist);const pool=[...new Set(songs.map(x=>x.artist).filter(a=>a&&a!==s.artist&&!ts(a).some(t=>mine.includes(t))))];
       pool.sort(()=>Math.random()-.5);g.opts=[s.artist,...pool.slice(0,3)].sort(()=>Math.random()-.5);g.wrong=[]}
@@ -378,8 +419,11 @@ function bonus(){
   }
   V.innerHTML=`${chips()}${g.stage==='artist'||1?'':''}<div class="card">${body}</div><div class="row"><button id="rp">▶ Replay 12s</button><button id="gv">Give up this question</button></div>`;
   $('#rp').onclick=()=>play(12);
-  $('#gv').onclick=()=>{g.pts[st]=0;g.log.push([{artist:'Artist',year:'Release',bpm:'BPM'}[st],'✗',0]);g.revealed=(g.revealed||[]).concat(st);skipStage()};
-  if(st==='artist')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  $('#gv').onclick=()=>{g.pts[st]=0;g.log.push([{cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[st],'✗',0]);g.revealed=(g.revealed||[]).concat(st);skipStage()};
+  if(st==='cover')document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(g.copts[i]===g.song.cover){b.classList.add('ok');celebrate(false);g.pts.cover=COVP[g.cwrong.length];g.log.push(['Cover',g.cwrong.length?'2nd try':'1st try',g.pts.cover]);setTimeout(skipStage,700)}
+    else{g.cwrong.push(i);if(g.cwrong.length>=2){g.pts.cover=0;g.log.push(['Cover','✗',0]);b.classList.add('bad');setTimeout(skipStage,700)}else bonus()}});
+  else if(st==='artist')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
     if(g.opts[i]===g.song.artist){b.classList.add('ok');celebrate(false);g.pts.artist=ARTP[g.wrong.length];g.log.push(['Artist',g.wrong.length?'2nd try':'1st try',g.pts.artist]);setTimeout(skipStage,700)}
     else{g.wrong.push(i);if(g.wrong.length>=2){g.pts.artist=0;g.log.push(['Artist','✗',0]);b.classList.add('bad');setTimeout(skipStage,700)}else bonus()}});
   else{const inp=$('#n');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
@@ -394,7 +438,7 @@ function bonus(){
       g.bh.push({v:isY&&hasQ?'Q'+q+' '+v:v,m:isY?(v===g.song.year?'Right year · ':'')+(d>0?'Song is older ⬇':'Song is newer ⬆'):(d>0?(Math.abs(d)>15?'Much slower':'A bit slower'):(Math.abs(d)>15?'Much faster':'A bit faster'))});
       if(g.tries>=max){g.pts[st]=0;g.log.push([isY?'Release':'BPM','✗',0]);return skipStage()}bonus()}}
 }
-function skipStage(){stop();const i=g.stages.indexOf(g.stage);g.stage=g.stages[i+1]||'end';g.tries=0;g.bh=null;g.opts=null;view()}
+function skipStage(){stop();const i=g.stages.indexOf(g.stage);g.stage=g.stages[i+1]||'end';g.tries=0;g.bh=null;g.opts=null;g.copts=null;view()}
 function end(){
   clearInterval(cdT);save();
   const total=Object.values(g.pts).reduce((a,b)=>a+b,0),s=g.song;
