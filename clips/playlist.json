@@ -6,7 +6,8 @@
   "q": 1,
   "bpm": 130,
   "file": "001.mp3",
-  "cover": "covers/001.jpg"
+  "cover": "covers/001.jpg",
+  "full": "full/001.mp3"
  },
  {
   "title": "MONTAGEM PLANALTA",
@@ -15,7 +16,8 @@
   "q": 3,
   "bpm": 125,
   "file": "002.mp3",
-  "cover": "covers/002.jpg"
+  "cover": "covers/002.jpg",
+  "full": "full/002.mp3"
  },
  {
   "title": "O' BALI DA (Slowed)",
@@ -24,7 +26,8 @@
   "q": 3,
   "bpm": 100,
   "file": "003.mp3",
-  "cover": "covers/003.jpg"
+  "cover": "covers/003.jpg",
+  "full": "full/003.mp3"
  },
  {
   "title": "MONTAGEM URANIUM (Slowed)",
@@ -33,7 +36,8 @@
   "q": 2,
   "bpm": 103,
   "file": "004.mp3",
-  "cover": "covers/004.jpg"
+  "cover": "covers/004.jpg",
+  "full": "full/004.mp3"
  },
  {
   "title": "PRESSADA (Slowed)",
@@ -42,7 +46,8 @@
   "q": 4,
   "bpm": 108,
   "file": "005.mp3",
-  "cover": "covers/005.jpg"
+  "cover": "covers/005.jpg",
+  "full": "full/005.mp3"
  },
  {
   "title": "SEM DEMORA (Slowed)",
@@ -51,7 +56,8 @@
   "q": 2,
   "bpm": 76,
   "file": "006.mp3",
-  "cover": "covers/006.jpg"
+  "cover": "covers/006.jpg",
+  "full": "full/006.mp3"
  },
  {
   "title": "Montagem Supersonic",
@@ -60,7 +66,8 @@
   "q": 3,
   "bpm": 132,
   "file": "007.mp3",
-  "cover": "covers/007.jpg"
+  "cover": "covers/007.jpg",
+  "full": "full/007.mp3"
  },
  {
   "title": "VEM DE VIRANDO (SLOWED)",
@@ -69,7 +76,8 @@
   "q": 3,
   "bpm": 107,
   "file": "008.mp3",
-  "cover": "covers/008.jpg"
+  "cover": "covers/008.jpg",
+  "full": "full/008.mp3"
  },
  {
   "title": "MONTAGEM XONADA",
@@ -78,7 +86,8 @@
   "q": 3,
   "bpm": 130,
   "file": "009.mp3",
-  "cover": "covers/009.jpg"
+  "cover": "covers/009.jpg",
+  "full": "full/009.mp3"
  },
  {
   "title": "MONTAGEM DELÍRIO (Super Slowed)",
@@ -87,7 +96,8 @@
   "q": 1,
   "bpm": 91,
   "file": "010.mp3",
-  "cover": "covers/010.jpg"
+  "cover": "covers/010.jpg",
+  "full": "full/010.mp3"
  },
  {
   "title": "MONTAGEM PEGADORA (Slowed)",
@@ -96,7 +106,8 @@
   "q": 1,
   "bpm": 100,
   "file": "011.mp3",
-  "cover": "covers/011.jpg"
+  "cover": "covers/011.jpg",
+  "full": "full/011.mp3"
  },
  {
   "title": "Vem Vem",
@@ -105,7 +116,8 @@
   "q": 2,
   "bpm": 130,
   "file": "012.mp3",
-  "cover": "covers/012.jpg"
+  "cover": "covers/012.jpg",
+  "full": "full/012.mp3"
  },
  {
   "title": "MONTAGEM AURORA (Slowed)",
@@ -114,7 +126,8 @@
   "q": 3,
   "bpm": 119,
   "file": "013.mp3",
-  "cover": "covers/013.jpg"
+  "cover": "covers/013.jpg",
+  "full": "full/013.mp3"
  },
  {
   "title": "SABADO (Slowed)",
@@ -123,7 +136,8 @@
   "q": 3,
   "bpm": 100,
   "file": "014.mp3",
-  "cover": "covers/014.jpg"
+  "cover": "covers/014.jpg",
+  "full": "full/014.mp3"
  },
  {
   "title": "Sem Sinal (Slowed)",
@@ -132,7 +146,8 @@
   "q": 3,
   "bpm": 100,
   "file": "015.mp3",
-  "cover": "covers/015.jpg"
+  "cover": "covers/015.jpg",
+  "full": "full/015.mp3"
  },
  {
   "title": "DIA DELÍCIA",
@@ -141,7 +156,8 @@
   "q": 2,
   "bpm": 130,
   "file": "016.mp3",
-  "cover": "covers/016.jpg"
+  "cover": "covers/016.jpg",
+  "full": "full/016.mp3"
  },
  {
   "title": "MONTAGEM COMA",
@@ -150,7 +166,8 @@
   "q": 2,
   "bpm": 120,
   "file": "017.mp3",
-  "cover": "covers/017.jpg"
+  "cover": "covers/017.jpg",
+  "full": "full/017.mp3"
  },
  {
   "title": "MONTAGEM BAILÃO (feat. Mc Jhey)",
@@ -159,7 +176,8 @@
   "q": 2,
   "bpm": 130,
   "file": "018.mp3",
-  "cover": "covers/018.jpg"
+  "cover": "covers/018.jpg",
+  "full": "full/018.mp3"
  },
  {
   "title": "MUNDO DANCA",
@@ -168,7 +186,8 @@
   "q": 3,
   "bpm": 110,
   "file": "019.mp3",
-  "cover": "covers/019.jpg"
+  "cover": "covers/019.jpg",
+  "full": "full/019.mp3"
  },
  {
   "title": "MONTAGEM SILICONADE - Slowed",
@@ -177,7 +196,8 @@
   "q": 3,
   "bpm": 116,
   "file": "020.mp3",
-  "cover": "covers/020.jpg"
+  "cover": "covers/020.jpg",
+  "full": "full/020.mp3"
  },
  {
   "title": "MONTAGEM RITMADA (Slowed)",
@@ -186,7 +206,8 @@
   "q": 1,
   "bpm": 110,
   "file": "021.mp3",
-  "cover": "covers/021.jpg"
+  "cover": "covers/021.jpg",
+  "full": "full/021.mp3"
  },
  {
   "title": "MONTAGEM DOMER (Super Slowed)",
@@ -195,7 +216,8 @@
   "q": 1,
   "bpm": 103,
   "file": "022.mp3",
-  "cover": "covers/022.jpg"
+  "cover": "covers/022.jpg",
+  "full": "full/022.mp3"
  },
  {
   "title": "MONTAGEM RUGADA",
@@ -204,7 +226,8 @@
   "q": 3,
   "bpm": 130,
   "file": "023.mp3",
-  "cover": "covers/023.jpg"
+  "cover": "covers/023.jpg",
+  "full": "full/023.mp3"
  },
  {
   "title": "MONTAGEM LADRÃO",
@@ -213,7 +236,8 @@
   "q": 1,
   "bpm": 130,
   "file": "024.mp3",
-  "cover": "covers/024.jpg"
+  "cover": "covers/024.jpg",
+  "full": "full/024.mp3"
  },
  {
   "title": "CLIMA LINDO (SLOWED)",
@@ -222,7 +246,8 @@
   "q": 2,
   "bpm": 85,
   "file": "025.mp3",
-  "cover": "covers/025.jpg"
+  "cover": "covers/025.jpg",
+  "full": "full/025.mp3"
  },
  {
   "title": "Montagem Diamante Rosa (SLOWED)",
@@ -231,7 +256,8 @@
   "q": 2,
   "bpm": 113,
   "file": "026.mp3",
-  "cover": "covers/026.jpg"
+  "cover": "covers/026.jpg",
+  "full": "full/026.mp3"
  },
  {
   "title": "MENTE MÁ",
@@ -240,7 +266,8 @@
   "q": 2,
   "bpm": 130,
   "file": "027.mp3",
-  "cover": "covers/027.jpg"
+  "cover": "covers/027.jpg",
+  "full": "full/027.mp3"
  },
  {
   "title": "Montagem Bandido",
@@ -249,7 +276,8 @@
   "q": 2,
   "bpm": 135,
   "file": "028.mp3",
-  "cover": "covers/028.jpg"
+  "cover": "covers/028.jpg",
+  "full": "full/028.mp3"
  },
  {
   "title": "MATADORA",
@@ -258,7 +286,8 @@
   "q": 3,
   "bpm": 130,
   "file": "029.mp3",
-  "cover": "covers/029.jpg"
+  "cover": "covers/029.jpg",
+  "full": "full/029.mp3"
  },
  {
   "title": "Ela Só",
@@ -267,7 +296,8 @@
   "q": 1,
   "bpm": 120,
   "file": "030.mp3",
-  "cover": "covers/030.jpg"
+  "cover": "covers/030.jpg",
+  "full": "full/030.mp3"
  },
  {
   "title": "MONTAGEM TENTA (Slowed)",
@@ -276,7 +306,8 @@
   "q": 1,
   "bpm": 103,
   "file": "031.mp3",
-  "cover": "covers/031.jpg"
+  "cover": "covers/031.jpg",
+  "full": "full/031.mp3"
  },
  {
   "title": "Jojo Funk",
@@ -285,7 +316,8 @@
   "q": 3,
   "bpm": 130,
   "file": "032.mp3",
-  "cover": "covers/032.jpg"
+  "cover": "covers/032.jpg",
+  "full": "full/032.mp3"
  },
  {
   "title": "Estoy",
@@ -294,7 +326,8 @@
   "q": 1,
   "bpm": 130,
   "file": "033.mp3",
-  "cover": "covers/033.jpg"
+  "cover": "covers/033.jpg",
+  "full": "full/033.mp3"
  },
  {
   "title": "GLORY",
@@ -303,7 +336,8 @@
   "q": 2,
   "bpm": 171,
   "file": "034.mp3",
-  "cover": "covers/034.jpg"
+  "cover": "covers/034.jpg",
+  "full": "full/034.mp3"
  },
  {
   "title": "oi oi funk (SLOWED PLUS)",
@@ -312,7 +346,8 @@
   "q": 4,
   "bpm": 90,
   "file": "035.mp3",
-  "cover": "covers/035.jpg"
+  "cover": "covers/035.jpg",
+  "full": "full/035.mp3"
  },
  {
   "title": "DANÇA NA CALÁBRIA",
@@ -321,7 +356,8 @@
   "q": 4,
   "bpm": 130,
   "file": "036.mp3",
-  "cover": "covers/036.jpg"
+  "cover": "covers/036.jpg",
+  "full": "full/036.mp3"
  },
  {
   "title": "MONTAGEM RAIVA INTENSA",
@@ -330,7 +366,8 @@
   "q": 1,
   "bpm": 130,
   "file": "037.mp3",
-  "cover": "covers/037.jpg"
+  "cover": "covers/037.jpg",
+  "full": "full/037.mp3"
  },
  {
   "title": "REI DO MORRO",
@@ -339,7 +376,8 @@
   "q": 4,
   "bpm": 132,
   "file": "038.mp3",
-  "cover": "covers/038.jpg"
+  "cover": "covers/038.jpg",
+  "full": "full/038.mp3"
  },
  {
   "title": "REVENGE (Super Slowed)",
@@ -348,7 +386,8 @@
   "q": 3,
   "bpm": 123,
   "file": "039.mp3",
-  "cover": "covers/039.jpg"
+  "cover": "covers/039.jpg",
+  "full": "full/039.mp3"
  },
  {
   "title": "RAVE",
@@ -357,7 +396,8 @@
   "q": 1,
   "bpm": 120,
   "file": "040.mp3",
-  "cover": "covers/040.jpg"
+  "cover": "covers/040.jpg",
+  "full": "full/040.mp3"
  },
  {
   "title": "ADRENALINE",
@@ -366,7 +406,8 @@
   "q": 1,
   "bpm": 148,
   "file": "041.mp3",
-  "cover": "covers/041.jpg"
+  "cover": "covers/041.jpg",
+  "full": "full/041.mp3"
  },
  {
   "title": "FIGHT OR FLIGHT",
@@ -375,7 +416,8 @@
   "q": 1,
   "bpm": 135,
   "file": "042.mp3",
-  "cover": "covers/041.jpg"
+  "cover": "covers/041.jpg",
+  "full": "full/042.mp3"
  },
  {
   "title": "AURA",
@@ -384,7 +426,8 @@
   "q": 3,
   "bpm": 180,
   "file": "043.mp3",
-  "cover": "covers/043.jpg"
+  "cover": "covers/043.jpg",
+  "full": "full/043.mp3"
  },
  {
   "title": "GOZALO",
@@ -393,7 +436,8 @@
   "q": 3,
   "bpm": 172,
   "file": "044.mp3",
-  "cover": "covers/044.jpg"
+  "cover": "covers/044.jpg",
+  "full": "full/044.mp3"
  },
  {
   "title": "LOS VOLTAJE",
@@ -402,7 +446,8 @@
   "q": 2,
   "bpm": 116,
   "file": "045.mp3",
-  "cover": "covers/045.jpg"
+  "cover": "covers/045.jpg",
+  "full": "full/045.mp3"
  },
  {
   "title": "RITMO DE VERAO (SLOWED)",
@@ -411,7 +456,8 @@
   "q": 1,
   "bpm": 83,
   "file": "046.mp3",
-  "cover": "covers/046.jpg"
+  "cover": "covers/046.jpg",
+  "full": "full/046.mp3"
  },
  {
   "title": "MONTAGEM PERIGOSA",
@@ -420,7 +466,8 @@
   "q": 3,
   "bpm": 120,
   "file": "047.mp3",
-  "cover": "covers/047.jpg"
+  "cover": "covers/047.jpg",
+  "full": "full/047.mp3"
  },
  {
   "title": "PASSO BEM SOLTO (Slowed)",
@@ -429,7 +476,8 @@
   "q": 2,
   "bpm": 116,
   "file": "048.mp3",
-  "cover": "covers/048.jpg"
+  "cover": "covers/048.jpg",
+  "full": "full/048.mp3"
  },
  {
   "title": "MONTAGEM SÓ NA MADRUGADA",
@@ -438,7 +486,8 @@
   "q": 4,
   "bpm": 130,
   "file": "049.mp3",
-  "cover": "covers/049.jpg"
+  "cover": "covers/049.jpg",
+  "full": "full/049.mp3"
  },
  {
   "title": "MONTAGEM CONTE (Slowed)",
@@ -447,7 +496,8 @@
   "q": 2,
   "bpm": 117,
   "file": "050.mp3",
-  "cover": "covers/050.jpg"
+  "cover": "covers/050.jpg",
+  "full": "full/050.mp3"
  },
  {
   "title": "MONTAGEM SANTA FE 2",
@@ -456,7 +506,8 @@
   "q": 4,
   "bpm": 130,
   "file": "051.mp3",
-  "cover": "covers/051.jpg"
+  "cover": "covers/051.jpg",
+  "full": "full/051.mp3"
  },
  {
   "title": "CHINATOWN FUNK",
@@ -465,7 +516,8 @@
   "q": 4,
   "bpm": 130,
   "file": "052.mp3",
-  "cover": "covers/052.jpg"
+  "cover": "covers/052.jpg",
+  "full": "full/052.mp3"
  },
  {
   "title": "BÉDI (Slowed)",
@@ -474,7 +526,8 @@
   "q": 3,
   "bpm": 100,
   "file": "053.mp3",
-  "cover": "covers/053.jpg"
+  "cover": "covers/053.jpg",
+  "full": "full/053.mp3"
  },
  {
   "title": "TAKA LA DENTRO",
@@ -483,7 +536,8 @@
   "q": 1,
   "bpm": 180,
   "file": "054.mp3",
-  "cover": "covers/054.jpg"
+  "cover": "covers/054.jpg",
+  "full": "full/054.mp3"
  },
  {
   "title": "MONTAGEM BLACKOUT (Slowed)",
@@ -492,7 +546,8 @@
   "q": 1,
   "bpm": 125,
   "file": "055.mp3",
-  "cover": "covers/055.jpg"
+  "cover": "covers/055.jpg",
+  "full": "full/055.mp3"
  },
  {
   "title": "MONTAGEM PEDRUA",
@@ -501,7 +556,8 @@
   "q": 2,
   "bpm": 120,
   "file": "056.mp3",
-  "cover": "covers/056.jpg"
+  "cover": "covers/056.jpg",
+  "full": "full/056.mp3"
  },
  {
   "title": "NO BATIDÃO",
@@ -510,7 +566,8 @@
   "q": 3,
   "bpm": 130,
   "file": "057.mp3",
-  "cover": "covers/057.jpg"
+  "cover": "covers/057.jpg",
+  "full": "full/057.mp3"
  },
  {
   "title": "NO REPLY",
@@ -519,7 +576,8 @@
   "q": 3,
   "bpm": 105,
   "file": "058.mp3",
-  "cover": "covers/058.jpg"
+  "cover": "covers/058.jpg",
+  "full": "full/058.mp3"
  },
  {
   "title": "MONTAGEM GUERREIRO (Slowed)",
@@ -528,7 +586,8 @@
   "q": 2,
   "bpm": 98,
   "file": "059.mp3",
-  "cover": "covers/059.jpg"
+  "cover": "covers/059.jpg",
+  "full": "full/059.mp3"
  },
  {
   "title": "FUNK ABNORMAL (SLOWED)",
@@ -537,7 +596,8 @@
   "q": 1,
   "bpm": 116,
   "file": "060.mp3",
-  "cover": "covers/060.jpg"
+  "cover": "covers/060.jpg",
+  "full": "full/060.mp3"
  },
  {
   "title": "NO BATIDÃO (Slowed)",
@@ -546,7 +606,8 @@
   "q": 3,
   "bpm": 108,
   "file": "061.mp3",
-  "cover": "covers/057.jpg"
+  "cover": "covers/057.jpg",
+  "full": "full/061.mp3"
  },
  {
   "title": "Raya (Slowed)",
@@ -555,7 +616,8 @@
   "q": 3,
   "bpm": 98,
   "file": "062.mp3",
-  "cover": "covers/062.jpg"
+  "cover": "covers/062.jpg",
+  "full": "full/062.mp3"
  },
  {
   "title": "LUNA BALA (Slowed)",
@@ -564,7 +626,8 @@
   "q": 2,
   "bpm": 110,
   "file": "063.mp3",
-  "cover": "covers/063.jpg"
+  "cover": "covers/063.jpg",
+  "full": "full/063.mp3"
  },
  {
   "title": "LUZ ROJA (Slowed)",
@@ -573,7 +636,8 @@
   "q": 4,
   "bpm": 112,
   "file": "064.mp3",
-  "cover": "covers/064.jpg"
+  "cover": "covers/064.jpg",
+  "full": "full/064.mp3"
  },
  {
   "title": "BREGA DO LOVE (SLOWED)",
@@ -582,7 +646,8 @@
   "q": 2,
   "bpm": 80,
   "file": "065.mp3",
-  "cover": "covers/065.jpg"
+  "cover": "covers/065.jpg",
+  "full": "full/065.mp3"
  },
  {
   "title": "MONTAGEM ELDER (SLOWED)",
@@ -591,7 +656,8 @@
   "q": 2,
   "bpm": 120,
   "file": "066.mp3",
-  "cover": "covers/066.jpg"
+  "cover": "covers/066.jpg",
+  "full": "full/066.mp3"
  },
  {
   "title": "MONTAGEM UNKNOWN (Slowed)",
@@ -600,7 +666,8 @@
   "q": 1,
   "bpm": 89,
   "file": "067.mp3",
-  "cover": "covers/067.jpg"
+  "cover": "covers/067.jpg",
+  "full": "full/067.mp3"
  },
  {
   "title": "ENTITY.096",
@@ -609,7 +676,8 @@
   "q": 3,
   "bpm": 96,
   "file": "068.mp3",
-  "cover": "covers/068.jpg"
+  "cover": "covers/068.jpg",
+  "full": "full/068.mp3"
  },
  {
   "title": "MONTAGEM GLORIA (Slowed)",
@@ -618,7 +686,8 @@
   "q": 3,
   "bpm": 98,
   "file": "069.mp3",
-  "cover": "covers/069.jpg"
+  "cover": "covers/069.jpg",
+  "full": "full/069.mp3"
  },
  {
   "title": "FUNK DO BOUNCE (Slowed)",
@@ -627,7 +696,8 @@
   "q": 3,
   "bpm": 110,
   "file": "070.mp3",
-  "cover": "covers/070.jpg"
+  "cover": "covers/070.jpg",
+  "full": "full/070.mp3"
  },
  {
   "title": "BATIDAO FUNK",
@@ -636,7 +706,8 @@
   "q": 1,
   "bpm": 130,
   "file": "071.mp3",
-  "cover": "covers/071.jpg"
+  "cover": "covers/071.jpg",
+  "full": "full/071.mp3"
  },
  {
   "title": "Funk de Beleza (Slowed)",
@@ -645,7 +716,8 @@
   "q": 4,
   "bpm": 106,
   "file": "072.mp3",
-  "cover": "covers/072.jpg"
+  "cover": "covers/072.jpg",
+  "full": "full/072.mp3"
  },
  {
   "title": "SPOOKY",
@@ -654,7 +726,8 @@
   "q": 4,
   "bpm": 130,
   "file": "073.mp3",
-  "cover": "covers/073.jpg"
+  "cover": "covers/073.jpg",
+  "full": "full/073.mp3"
  },
  {
   "title": "SPACE! (feat. DRAWMEDEATH) [Super Slowed]",
@@ -663,7 +736,8 @@
   "q": 2,
   "bpm": 105,
   "file": "074.mp3",
-  "cover": "covers/074.jpg"
+  "cover": "covers/074.jpg",
+  "full": "full/074.mp3"
  },
  {
   "title": "Eu Sento Gabu!",
@@ -672,7 +746,8 @@
   "q": 2,
   "bpm": 130,
   "file": "075.mp3",
-  "cover": "covers/075.jpg"
+  "cover": "covers/075.jpg",
+  "full": "full/075.mp3"
  },
  {
   "title": "ÁCIDO III (Slowed)",
@@ -681,7 +756,8 @@
   "q": 4,
   "bpm": 115,
   "file": "076.mp3",
-  "cover": "covers/076.jpg"
+  "cover": "covers/076.jpg",
+  "full": "full/076.mp3"
  },
  {
   "title": "BOUNCE FUNK",
@@ -690,7 +766,8 @@
   "q": 1,
   "bpm": 186,
   "file": "077.mp3",
-  "cover": "covers/077.jpg"
+  "cover": "covers/077.jpg",
+  "full": "full/077.mp3"
  },
  {
   "title": "hypnotic (super slowed)",
@@ -699,7 +776,8 @@
   "q": 2,
   "bpm": 95,
   "file": "078.mp3",
-  "cover": "covers/078.jpg"
+  "cover": "covers/078.jpg",
+  "full": "full/078.mp3"
  },
  {
   "title": "MONTAGEM FEARLESS (Ultra Slowed)",
@@ -708,7 +786,8 @@
   "q": 2,
   "bpm": 86,
   "file": "079.mp3",
-  "cover": "covers/079.jpg"
+  "cover": "covers/079.jpg",
+  "full": "full/079.mp3"
  },
  {
   "title": "FUNK SERENO (SLOWED)",
@@ -717,7 +796,8 @@
   "q": 1,
   "bpm": 144,
   "file": "080.mp3",
-  "cover": "covers/080.jpg"
+  "cover": "covers/080.jpg",
+  "full": "full/080.mp3"
  },
  {
   "title": "FUNK CRIMINAL (SLOWED)",
@@ -726,7 +806,8 @@
   "q": 3,
   "bpm": 108,
   "file": "081.mp3",
-  "cover": "covers/081.jpg"
+  "cover": "covers/081.jpg",
+  "full": "full/081.mp3"
  },
  {
   "title": "MONTAGEM CONTAGION (Super Slowed)",
@@ -735,7 +816,8 @@
   "q": 1,
   "bpm": 106,
   "file": "082.mp3",
-  "cover": "covers/082.jpg"
+  "cover": "covers/082.jpg",
+  "full": "full/082.mp3"
  },
  {
   "title": "Slide da Treme Melódica v2",
@@ -744,7 +826,8 @@
   "q": 2,
   "bpm": 140,
   "file": "083.mp3",
-  "cover": "covers/083.jpg"
+  "cover": "covers/083.jpg",
+  "full": "full/083.mp3"
  },
  {
   "title": "MONTAGEM SETHRON (Super Slowed)",
@@ -753,7 +836,8 @@
   "q": 1,
   "bpm": 103,
   "file": "084.mp3",
-  "cover": "covers/084.jpg"
+  "cover": "covers/084.jpg",
+  "full": "full/084.mp3"
  },
  {
   "title": "MONTAGEM VOZES TALENTINHO (Super Slowed)",
@@ -762,7 +846,8 @@
   "q": 3,
   "bpm": 106,
   "file": "085.mp3",
-  "cover": "covers/085.jpg"
+  "cover": "covers/085.jpg",
+  "full": "full/085.mp3"
  },
  {
   "title": "SOL VIBRA (Slowed)",
@@ -771,7 +856,8 @@
   "q": 2,
   "bpm": 115,
   "file": "086.mp3",
-  "cover": "covers/086.jpg"
+  "cover": "covers/086.jpg",
+  "full": "full/086.mp3"
  },
  {
   "title": "ECOS DO ABISMO (Super Slowed)",
@@ -780,7 +866,8 @@
   "q": 1,
   "bpm": 88,
   "file": "087.mp3",
-  "cover": "covers/087.jpg"
+  "cover": "covers/087.jpg",
+  "full": "full/087.mp3"
  },
  {
   "title": "FUNK INFERNAL",
@@ -789,7 +876,8 @@
   "q": 3,
   "bpm": 130,
   "file": "088.mp3",
-  "cover": "covers/088.jpg"
+  "cover": "covers/088.jpg",
+  "full": "full/088.mp3"
  },
  {
   "title": "MADRUGADA",
@@ -798,7 +886,8 @@
   "q": 3,
   "bpm": 130,
   "file": "089.mp3",
-  "cover": "covers/089.jpg"
+  "cover": "covers/089.jpg",
+  "full": "full/089.mp3"
  },
  {
   "title": "MONTAGEM TOMADA (Slowed)",
@@ -807,7 +896,8 @@
   "q": 1,
   "bpm": 109,
   "file": "090.mp3",
-  "cover": "covers/090.jpg"
+  "cover": "covers/090.jpg",
+  "full": "full/090.mp3"
  },
  {
   "title": "MONTAGEM DIREÇÃO (Slowed)",
@@ -816,7 +906,8 @@
   "q": 3,
   "bpm": 120,
   "file": "091.mp3",
-  "cover": "covers/091.jpg"
+  "cover": "covers/091.jpg",
+  "full": "full/091.mp3"
  },
  {
   "title": "MONTAGEM ECLIPSE",
@@ -825,7 +916,8 @@
   "q": 4,
   "bpm": 135,
   "file": "092.mp3",
-  "cover": "covers/092.jpg"
+  "cover": "covers/092.jpg",
+  "full": "full/092.mp3"
  },
  {
   "title": "X-COOL! (Slowed)",
@@ -834,7 +926,8 @@
   "q": 3,
   "bpm": 116,
   "file": "093.mp3",
-  "cover": "covers/093.jpg"
+  "cover": "covers/093.jpg",
+  "full": "full/093.mp3"
  },
  {
   "title": "MONTAGEM BUDA (Slowed + Reverb)",
@@ -843,7 +936,8 @@
   "q": 1,
   "bpm": 110,
   "file": "094.mp3",
-  "cover": "covers/094.jpg"
+  "cover": "covers/094.jpg",
+  "full": "full/094.mp3"
  },
  {
   "title": "MONTAGEM DIREÇÃO",
@@ -852,6 +946,7 @@
   "q": 3,
   "bpm": 135,
   "file": "095.mp3",
-  "cover": "covers/091.jpg"
+  "cover": "covers/091.jpg",
+  "full": "full/095.mp3"
  }
 ]

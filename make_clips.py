@@ -10,6 +10,7 @@ Re-running is fast: clips that already exist are kept (use --force to re-encode 
 Covers are read from the artwork embedded in your audio files. If some songs have none,
 put image files named after the songs in a folder and pass --covers-dir "/path/to/images".
 Use --no-covers to skip the cover round entirely.
+Use --full to also export the complete songs (clips/full/NNN.mp3) for the Listen tab.
 """
 import argparse, csv, difflib, json, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
@@ -105,6 +106,8 @@ def main():
     ap.add_argument('--force', action='store_true', help='re-encode clips that already exist')
     ap.add_argument('--covers-dir', help='optional folder of cover images named after the songs')
     ap.add_argument('--no-covers', action='store_true', help='skip cover art')
+    ap.add_argument('--full', action='store_true', help='also export the full-length songs for the Listen tab')
+    ap.add_argument('--full-bitrate', default='96k', help='bitrate for the full songs (default 96k, about 2 MB per 3 minutes)')
     a = ap.parse_args()
 
     files = [p for p in Path(a.songs).expanduser().rglob('*') if p.suffix.lower() in EXT and not p.name.startswith('.')]
@@ -143,6 +146,21 @@ def main():
             failed.append((title, (res.stderr or 'ffmpeg error').strip().splitlines()[-1]))
             continue
 
+        full = ''
+        if a.full:
+            fdir = out / 'full'
+            fdir.mkdir(exist_ok=True)
+            fp = fdir / name
+            if a.force or not fp.exists():
+                r2 = run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-vn', '-map_metadata', '-1', '-ac', '2', '-ar', '44100',
+                          '-c:a', 'libmp3lame', '-b:a', a.full_bitrate, str(fp)], text=True)
+                if r2.returncode != 0:
+                    failed.append((title + ' (full song)', (r2.stderr or 'ffmpeg error').strip().splitlines()[-1]))
+                else:
+                    full = f'full/{name}'
+            else:
+                full = f'full/{name}'
+
         cover = ''
         if not a.no_covers:
             ok = square_cover(src, tmp)
@@ -165,7 +183,7 @@ def main():
                          'year': int(r['year']) if (r.get('year') or '').isdigit() else 0,
                          'q': int(r['quarter']) if (r.get('quarter') or '').isdigit() else 0,
                          'bpm': int(float(r['bpm'])) if (r.get('bpm') or '').replace('.', '', 1).isdigit() else 0,
-                         'file': name, 'cover': cover})
+                         'file': name, 'cover': cover, 'full': full})
         print(f'[{i}/{len(rows)}] {title}  <-  {src.name}' + (f'  [{cover}]' if cover else ''))
 
     tmp.unlink(missing_ok=True)

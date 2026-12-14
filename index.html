@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PHONKDLE</title>
+<title>PHONKDLE: guess the phonk track</title>
+<meta name="description" content="A new phonk song every day. Guess it from a half-second snippet, then name the cover, artist, release quarter and BPM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHONKDLE: guess the phonk track">
+<meta property="og:description" content="A new phonk song every day. Six snippets, four bonus rounds, one leaderboard.">
+<!-- IMPORTANT: replace with the real address of og.png on your site, e.g. https://USERNAME.github.io/REPO/og.png -->
+<meta property="og:image" content="https://github.com/kwabaggi/phonkdle/blob/46138b918dedbc85e27fdfbf154be83ee54efc10/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PHONKDLE: guess the phonk track">
+<meta name="twitter:description" content="A new phonk song every day. Six snippets, four bonus rounds, one leaderboard.">
+<meta name="twitter:image" content="https://github.com/kwabaggi/phonkdle/blob/46138b918dedbc85e27fdfbf154be83ee54efc10/og.png">
+<meta name="theme-color" content="#07040b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%94%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#07040b;--bg2:#160a1e;--card:rgba(20,8,28,.72);--line:rgba(255,255,255,.12);--tx:#f4eefa;--mut:#a595b8;--acc:#ff2e63;--acc2:#a855f7;--cy:#00e5ff;--ok:#2ee59d;--bad:#ff4d6d;--warn:#ffb020;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -98,6 +111,42 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .lbr{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
 .lbr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr em{font-style:normal;font-weight:800;color:var(--acc)}
 .lbr.me{border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.35)}
+/* ---------- listen mode ---------- */
+.modes{display:flex;gap:6px;justify-content:center;margin:-8px 0 16px}
+.modes.hid{display:none}
+.modes button{padding:9px 22px;border-radius:99px;font-weight:700}
+.modes button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+#listen.hid{display:none}
+.songrow{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer}
+.songrow:hover{border-color:var(--acc2)}
+.songrow.cur{border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.3)}
+.songrow.lock,.songrow.nofull{opacity:.55;cursor:not-allowed}
+.songrow img,.songrow .ph0{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#1b0f26;display:grid;place-items:center;font-size:22px}
+.songrow>div,.pin>div{min-width:0}
+.songrow b,.pin b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songrow span,.pin span.sub2{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songrow em{font-style:normal;color:var(--acc);font-size:18px;min-width:22px;text-align:center}
+#slist{max-height:none}
+#pbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,4,16,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,46,99,.55);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+#pbar.hid{display:none}
+.pin{max-width:560px;margin:0 auto;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center}
+.pin img,.pin .ph0{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#1b0f26;display:grid;place-items:center;font-size:20px}
+.pctl{display:flex;gap:6px;align-items:center}
+.pctl button{padding:8px 12px;font-size:16px;border-radius:99px}
+.seek{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.seek input[type=range]{flex:1;accent-color:var(--acc);padding:0}
+body.pl .app{padding-bottom:180px}
+/* ---------- tabs, archive banner, badges ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{flex:1;padding:8px 6px;font-size:13px;border-radius:99px}
+.tab.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.lbr em{text-align:right}.lbr em small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.abanner{text-align:center;font-weight:700;color:var(--cy);border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);border-radius:12px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.abanner span{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.bdg{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px;opacity:.45;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none;border-color:var(--acc);box-shadow:0 0 16px rgba(255,46,99,.3)}
+.bdg span{font-size:26px;display:block}.bdg b{font-size:15px;display:block}.bdg i{font-style:normal;font-size:11px;color:var(--mut)}
 /* ---------- cover round ---------- */
 .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .cv{padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;border:2px solid var(--line);background:#000;display:block}
@@ -108,7 +157,8 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .cv:disabled{opacity:.35;pointer-events:none}
 .cvbig{display:block;width:min(240px,62%);aspect-ratio:1;object-fit:cover;border-radius:16px;margin:0 auto 14px;box-shadow:0 0 34px rgba(255,46,99,.5),0 0 0 2px rgba(255,255,255,.14)}
 /* ---------- profile ---------- */
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 8px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 8px}
+.bl{display:flex;gap:8px}
 .bar button{padding:8px 14px;font-size:14px;border-radius:99px}
 #gbar{display:flex}
 .gw{position:relative;width:260px;height:44px;flex:none}
@@ -120,8 +170,8 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 .gbtn:hover{background:#f6f8fc;border-color:#dadce0}
 .gbtn svg{flex:none}
 #gbtn{display:flex;justify-content:center;margin:4px 0 6px;min-height:44px}
-#prof{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
-#prof.hid{display:none}
+#prof,#arc{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;overflow-y:auto}
+#prof.hid,#arc.hid{display:none}
 .sheet{width:min(520px,100%);max-height:88vh;overflow-y:auto;margin:0;background:var(--bg2)}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ph button{padding:6px 12px}
@@ -139,11 +189,15 @@ select{background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);b
 <div class="deco"><div class="grid"></div><div class="sk" style="top:12%;left:4%;font-size:90px">☠</div><div class="sk" style="top:58%;right:5%;font-size:120px;animation-delay:-5s">☠</div><div class="sk" style="top:30%;right:12%;font-size:60px;animation-delay:-3s">🔔</div><div class="sk" style="top:75%;left:8%;font-size:70px;animation-delay:-8s">🔔</div><div class="st" style="top:22%;animation-delay:0s"></div><div class="st" style="top:46%;animation-delay:2.2s"></div><div class="st" style="top:70%;animation-delay:4s"></div><div class="scan"></div></div><canvas id="fx"></canvas><div id="cel"></div>
 <div class="marq"><div>PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
 <div id="prof" class="hid"></div>
+<div id="arc" class="hid"></div>
+<div id="pbar" class="hid"></div>
 <div class="app">
   <div id="bar" class="bar"></div>
   <h1 data-t="PHONKDLE">PHONKDLE</h1>
-  <p class="sub">Name that cowbell to signal your virtue</p>
+  <p class="sub">Name that cowbell</p>
+  <div id="modes" class="modes hid"></div>
   <div id="view"></div>
+  <div id="listen" class="hid"></div>
 </div>
 <script>
 const L=[.5,1,2,4,7,12], SONGP=[800,650,500,400,300,200],COVP=[200,100],ARTP=[200,100],YEARP=[200,120,40],BPMP=[200,120,40]; // 800 + 4 x 200 = 1600 max
@@ -178,28 +232,39 @@ function fxLoop(){
 }
 /* ---------- one puzzle a day ---------- */
 const SK='phonkdle:v3';
+const LAUNCH_DATE='2026-12-01'; // first day the game was live: the archive lists days from here up to yesterday (max 60)
+const BADGES=[[7,'🥉','7-day streak'],[30,'🥈','30-day streak'],[100,'🥇','100-day streak']];
+let curDay=0; // the puzzle being played: today's, or a past day from the archive
 const pad=x=>String(x).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const isArch=()=>curDay!==dayNum();
+const dayLabel=(d,long)=>new Date(d*864e5).toLocaleDateString('en-US',{timeZone:'UTC',...(long?{weekday:'short'}:{}),month:'short',day:'numeric'});
+const launchDay=()=>{const[y,m,d]=LAUNCH_DATE.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function dailySong(){const arr=[...songs].sort((a,b)=>a.title<b.title?-1:a.title>b.title?1:0),r=rng(20260101);
-  for(let i=arr.length-1;i>0;i--){const j=r()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}return arr[dayNum()%arr.length]}
-function save(){try{localStorage.setItem(SK,JSON.stringify({d:today(),t:g.song.title,g:{...g,song:undefined}}))}catch(e){}}
-function loadSave(){try{const o=JSON.parse(localStorage.getItem(SK));if(o&&o.d===today())return o}catch(e){}return null}
+function dailySong(day=curDay||dayNum()){const arr=[...songs].sort((a,b)=>a.title<b.title?-1:a.title>b.title?1:0),r=rng(20260101);
+  for(let i=arr.length-1;i>0;i--){const j=r()*(i+1)|0;[arr[i],arr[j]]=[arr[j],arr[i]]}return arr[day%arr.length]}
+function save(){try{localStorage.setItem(SK+':'+curDay,JSON.stringify({d:curDay,t:g.song.title,g:{...g,song:undefined}}))}catch(e){}}
+function loadSave(d){try{const o=JSON.parse(localStorage.getItem(SK+':'+d));if(o&&o.d===d)return o}catch(e){}
+  if(d===dayNum()){try{const o=JSON.parse(localStorage.getItem(SK));if(o&&o.d===today())return{d,t:o.t,g:o.g}}catch(e){}} // older single-slot save
+  return null}
 /* ---------- leaderboard (needs the Cloudflare Worker, see leaderboard-worker.js) ---------- */
 const API='https://phonkdle.fisherwalt95.workers.dev'; // e.g. 'https://phonkdle.YOURNAME.workers.dev'  (leave empty to hide the leaderboard)
 const apiBase=()=>API.trim().replace(/\/+$/,'');
 const cid=()=>{try{let c=localStorage.getItem('phonkdle:cid');if(!c){c=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('phonkdle:cid',c)}return c}catch(e){return 'anon'+Math.random().toString(36).slice(2)+Date.now()}};
+let lbTab='day';
 async function lbRender(total){
   const box=$('#lb');if(!box)return;if(!API){box.remove();return}
-  const won=(g.pts.song||0)>0;
-  box.innerHTML='<h2>Today’s leaderboard</h2><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>';
+  const won=(g.pts.song||0)>0,day=curDay,qs=`day=${day}&cid=${encodeURIComponent(cid())}`;
+  box.innerHTML=`<h2 style="margin-bottom:10px">Leaderboard</h2><div class="tabs">${[['day','Today'],['week','This week'],['month','This month']].map(([k,n])=>`<button class="tab ${lbTab===k?'on':''}" data-k="${k}">${n}</button>`).join('')}</div><div id="lbl" class="mut">Loading…</div><div id="lbf" style="margin-top:12px"></div>`;
+  box.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{lbTab=b.dataset.k;lbRender(total)});
+  const L=$('#lbl'),f=$('#lbf');
+  const list=(rows,mineRank,right)=>{
+    L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbr ${mineRank&&i+1===mineRank?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(r.name)}</b>${right(r)}</div>`).join(''):'No scores yet. Be the first!';
+    L.classList.toggle('lbscroll',rows.length>6);
+    const m=L.querySelector('.me');if(m&&rows.length>6)L.scrollTop=Math.max(0,m.offsetTop-90)};
   const paint=(top,lbMe,count)=>{
-    const L=$('#lbl');
-    L.innerHTML=top.length?top.map((r,i)=>`<div class="lbr ${lbMe&&i+1===lbMe.rank?'me':''}"><span>${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(r.name)}</b><em>${r.pts}</em></div>`).join(''):'No scores yet. Be the first!';
-    L.classList.toggle('lbscroll',top.length>6);
-    const mine=L.querySelector('.me');if(mine&&top.length>6)L.scrollTop=Math.max(0,mine.offsetTop-90);
-    const f=$('#lbf');
+    list(top,lbMe&&lbMe.rank,r=>`<em>${r.pts}</em>`);
     if(lbMe){f.innerHTML=`<p class="mut" style="margin:0">You’re currently #${lbMe.rank}${count?' of '+count:''} with ${lbMe.pts} pts.</p>`;return}
     if(!won){f.innerHTML='<p class="mut" style="margin:0">Get the song right to join the leaderboard.</p>';return}
     let nm='';try{nm=localStorage.getItem('phonkdle:name')||''}catch(e){}if(sess)nm=(me&&me.username)||sess.name;
@@ -211,15 +276,22 @@ async function lbRender(total){
           if(ur.status===409){b.disabled=false;$('#lbm').textContent='That username is taken. Pick another.';return}
           if(ur.status===400){b.disabled=false;$('#lbm').textContent='Use 2–16 letters, numbers, spaces, _ . or -';return}
           if(!ur.ok)throw 0;me=await ur.json();renderBar()}
-        const r=await fetch(apiBase()+'/score',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({day:dayNum(),cid:cid(),name:v,pts:total})});
+        const r=await fetch(apiBase()+'/score',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({day,cid:cid(),name:v,pts:total})});
         const j=await r.json();if(!r.ok||!j.ok)throw 0;g.lb={name:j.name,pts:j.pts,rank:j.rank,v:2};save();paint(j.top,g.lb,j.total)}
       catch(e){b.disabled=false;$('#lbm').textContent='Couldn’t submit. Try again.'}};
     $('#sn').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};
   };
-  try{const r=await fetch(`${apiBase()}/scores?day=${dayNum()}&cid=${encodeURIComponent(cid())}`,{headers:authH()});if(!r.ok)throw 0;const j=await r.json();
-    if(j.me!==undefined){g.lb=j.me?{...j.me,v:2}:null;save()}
-    paint(j.top,g.lb,j.total)}
-  catch(e){$('#lbl').textContent='Leaderboard unavailable right now.'}
+  try{
+    if(lbTab==='day'){
+      const r=await fetch(`${apiBase()}/scores?${qs}`,{headers:authH()});if(!r.ok)throw 0;const j=await r.json();
+      if(j.me!==undefined){g.lb=j.me?{...j.me,v:2}:null;save()}
+      paint(j.top,g.lb,j.total)}
+    else{
+      const r=await fetch(`${apiBase()}/totals?range=${lbTab}&${qs}`,{headers:authH()});if(!r.ok)throw 0;const j=await r.json();
+      list(j.rows,j.me&&j.me.rank,r=>`<em>${r.total}<small>${r.days} day${r.days>1?'s':''}</small></em>`);
+      const when=lbTab==='week'?'this week':'this month',pl=n=>n+' day'+(n>1?'s':'');
+      f.innerHTML=j.me?`<p class="mut" style="margin:0">You’re #${j.me.rank} of ${j.count} ${when} with ${j.me.total} pts over ${pl(j.me.days)}.</p>`:`<p class="mut" style="margin:0">Submit your score for today to join the ${lbTab==='week'?'weekly':'monthly'} board. Totals add up each day’s score, so every day counts.</p>`}
+  }catch(e){L.textContent='Leaderboard unavailable right now.'}
 }
 /* ---------- accounts, streaks, history ---------- */
 const GCID='1081427706865-voqoi90bid9hpe6h5op7t4cubk19ro6m.apps.googleusercontent.com'; // Google OAuth client ID from Google Cloud Console (leave empty to hide sign-in)
@@ -229,7 +301,7 @@ const authH=()=>sess?{Authorization:'Bearer '+sess.token}:{};
 const lget=()=>{try{return JSON.parse(localStorage.getItem('phonkdle:hist'))||[]}catch(e){return[]}};
 const lset=a=>{try{localStorage.setItem('phonkdle:hist',JSON.stringify(a.slice(0,400)))}catch(e){}};
 const pj=x=>{if(x&&typeof x==='object')return x;try{return JSON.parse(x)||{}}catch(e){return{}}};
-function statsOf(rows){const days=rows.map(r=>r.day).sort((a,b)=>b-a);let streak=0;
+function statsOf(rows){/* replays of past days don't count */const days=rows.filter(r=>!pj(r.state).late).map(r=>r.day).sort((a,b)=>b-a);let streak=0;
   if(days.length&&days[0]>=dayNum()-1){streak=1;for(let i=1;i<days.length&&days[i]===days[i-1]-1;i++)streak++}
   let best=0,run=0;days.forEach((d,i)=>{run=i&&d===days[i-1]-1?run+1:1;if(run>best)best=run});
   return{streak,best,played:rows.length}}
@@ -247,9 +319,11 @@ let toastT=0;
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}
   t.textContent=m;t.className='show';clearTimeout(toastT);toastT=setTimeout(()=>{t.className=''},4500)}
 function renderBar(){const b=$('#bar');if(!b)return;const st=myStats(),canIn=GCID&&API;
-  if(sess||!canIn)b.innerHTML=`<span></span><button id="pb">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}</button>`;
-  else b.innerHTML=`<button id="pb">🔥 ${st.streak}</button>${gWidget()}`;
-  $('#pb').onclick=openProfile;mountG(b)}
+  if(sess||!canIn)b.innerHTML=`<span class="bl"><button id="ab" aria-label="Archive">📅 Archive</button></span><button id="pb">${sess?'👤 '+esc(dname())+' · ':''}🔥 ${st.streak}</button>`;
+  else b.innerHTML=`<span class="bl"><button id="pb">🔥 ${st.streak}</button><button id="ab" aria-label="Archive">📅</button></span>${gWidget()}`;
+  $('#pb').onclick=openProfile;$('#ab').onclick=openArchive;mountG(b)}
+function badgesHtml(st){const nx=BADGES.find(b=>st.best<b[0]);
+  return `<div class="badges">${BADGES.map(b=>`<div class="bdg ${st.best>=b[0]?'on':''}" title="${b[2]}"><span>${b[1]}</span><b>${b[0]} days</b><i>${st.best>=b[0]?'unlocked':'locked'}</i></div>`).join('')}</div>${nx?`<p class="mut" style="margin:6px 0 0">Next badge: ${nx[0]}-day streak, ${Math.max(1,nx[0]-st.streak)} more day${nx[0]-st.streak>1?'s':''} to go.</p>`:'<p class="mut" style="margin:6px 0 0">All streak badges unlocked!</p>'}`}
 function openProfile(){
   const p=$('#prof');p.classList.remove('hid');
   const st=myStats(),rows=[...(st.history||[])].sort((a,b)=>b.day-a.day);
@@ -257,11 +331,12 @@ function openProfile(){
   const dl=d=>new Date(d*864e5).toLocaleDateString(undefined,{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
   p.innerHTML=`<div class="card sheet"><div class="ph"><h2 style="margin:0">${sess?esc(dname()):'Your stats'}</h2><button id="px" aria-label="Close">✕</button></div>
   <div class="stats"><div><b>🔥 ${st.streak}</b><span>day streak</span></div><div><b>${st.best}</b><span>best streak</span></div><div><b>${st.played}</b><span>played</span></div><div><b>${avg}</b><span>avg pts</span></div></div>
+  ${badgesHtml(st)}
   ${sess?`<div class="row" style="margin-bottom:6px"><input type="text" id="un" maxlength="16" placeholder="Choose a username" value="${esc(me&&me.username||'')}"><button class="pri" id="us" style="flex:none">Save</button></div><p class="mut" style="margin:0 0 6px">This is the name shown on the leaderboard.</p>`:''}
   ${sess?'':GCID&&API?'<p class="mut" style="margin:0 0 10px">Sign in with your Google account to keep your streak and past scores on every device. We only use your Google name and ID to save your progress.</p><div id="gbtn">${gWidget()}</div>':'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
   <p class="mut" id="pmsg" style="margin:8px 0 0;color:var(--warn)"></p>
   <h3>Past scores</h3>
-  ${rows.length?rows.map(r=>{const l=pj(r.state).log||[];return `<div class="hrow" data-d="${r.day}"><div><b>${dl(r.day)}</b><span>${esc(r.title)}</span></div><em>${r.pts}</em></div><div class="bd hid" id="bd${r.day}">${l.map(x=>`<div class="res"><span>${esc(x[0])}</span><span class="mut">${esc(x[1])}</span><b>${x[2]}</b></div>`).join('')}</div>`}).join(''):'<p class="mut">No finished games yet. Today’s will show up here.</p>'}
+  ${rows.length?rows.map(r=>{const l=pj(r.state).log||[];return `<div class="hrow" data-d="${r.day}"><div><b>${dl(r.day)}</b><span>${esc(r.title)}${pj(r.state).late?' · replay':''}</span></div><em>${r.pts}</em></div><div class="bd hid" id="bd${r.day}">${l.map(x=>`<div class="res"><span>${esc(x[0])}</span><span class="mut">${esc(x[1])}</span><b>${x[2]}</b></div>`).join('')}</div>`}).join(''):'<p class="mut">No finished games yet. Today’s will show up here.</p>'}
   ${sess?'<button id="so" style="margin-top:14px">Sign out</button>':''}</div>`;
   const close=()=>p.classList.add('hid');
   $('#px').onclick=close;p.onclick=e=>{if(e.target===p)close()};
@@ -276,7 +351,7 @@ function openProfile(){
     $('#us').onclick=saveName;$('#un').onkeydown=e=>{if(e.key==='Enter')saveName()}}
   if(!sess)mountG(p);
 }
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#prof').classList.add('hid')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#prof').classList.add('hid');$('#arc').classList.add('hid')}});
 function signOut(){sess=null;me=null;try{localStorage.removeItem('phonkdle:sess')}catch(e){}renderBar();if(!$('#prof').classList.contains('hid'))openProfile()}
 function loadGIS(){if(!GCID||!API)return;const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
   sc.onload=()=>{try{google.accounts.id.initialize({client_id:GCID,callback:onCred});gisReady=true;renderBar();if(!$('#prof').classList.contains('hid'))openProfile()}catch(e){}};document.head.appendChild(sc)}
@@ -300,22 +375,102 @@ async function refreshMe(){
     const have=new Set(me.history.map(x=>x.day));
     for(const x of lget().filter(x=>!have.has(x.day)).slice(0,60)){if(!(await pushPlay(x)))break}
     const t=me&&me.history.find(x=>x.day===dayNum());
-    if(t&&g&&g.stage!=='end'&&songs.length){const s=dailySong();if(s.title===t.title)adopt(t,s)}
+    if(t&&g&&!isArch()&&g.stage!=='end'&&songs.length){const s=dailySong(dayNum());if(s.title===t.title)adopt(t,s)}
   }catch(e){}
   renderBar();if(!$('#prof').classList.contains('hid'))openProfile();
 }
 function adopt(t,s){ // today's finished game from another device
   const st=pj(t.state),stages=stagesFor(s);
-  g={song:s,n:st.n||0,hist:(st.hist||[]).map(k=>k?{skip:1}:{t:'?'}),stage:'end',stages,pts:st.pts||{},log:st.log||[],miss:0,list:[],lost:st.lost?1:0,synced:1};
+  g={song:s,n:st.n||0,hist:(st.hist||[]).map(k=>k?{skip:1}:{t:'?'}),stage:'end',stages,pts:st.pts||{},log:st.log||[],miss:0,list:[],lost:st.lost?1:0,synced:1,late:isArch()?1:0};
   save();view();
 }
 async function recordPlay(){
-  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),day=dayNum();
-  const entry={day,pts:total,title:g.song.title,state:{pts:g.pts,log:g.log,n:g.n,lost:g.lost?1:0,hist:g.hist.map(h=>h.skip?1:0)}};
-  const h=lget();if(!h.some(x=>x.day===day)){h.push(entry);h.sort((a,b)=>b.day-a.day);lset(h)}
+  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),day=curDay,late=isArch();
+  const entry={day,pts:total,title:g.song.title,state:{pts:g.pts,log:g.log,n:g.n,lost:g.lost?1:0,hist:g.hist.map(h=>h.skip?1:0),...(late?{late:1}:{})}};
+  const h=lget(),before=sess&&me?me.streak:statsOf(h).streak;
+  if(!h.some(x=>x.day===day)){h.push(entry);h.sort((a,b)=>b.day-a.day);lset(h)}
   renderBar();
-  if(sess&&API&&await pushPlay(entry)){g.synced=1;save();renderBar()}
+  let after=statsOf(lget()).streak;
+  if(sess&&API&&await pushPlay(entry)){g.synced=1;save();renderBar();if(me)after=me.streak}
+  if(!late){const bd=BADGES.find(x=>after>=x[0]&&before<x[0]);if(bd){toast(`${bd[1]} ${bd[2]} badge unlocked!`);celebrate(false)}}
 }
+/* ---------- archive: replay days you missed ---------- */
+function playedMap(){const m=new Map();(sess&&me?me.history:[]).forEach(x=>m.set(x.day,x));lget().forEach(x=>{if(!m.has(x.day))m.set(x.day,x)});return m}
+function openArchive(){
+  const p=$('#arc');p.classList.remove('hid');
+  const t=dayNum(),from=Math.max(launchDay(),t-60),pm=playedMap();
+  let rows='';for(let d=t-1;d>=from;d--){const e=pm.get(d);
+    rows+=`<div class="hrow" data-d="${d}"><div><b>${dayLabel(d,1)}</b><span>${e?esc(e.title):'Not played yet'}</span></div>${e?`<em>${e.pts}</em>`:'<button class="pri" style="padding:8px 16px">Play</button>'}</div>`}
+  p.innerHTML=`<div class="card sheet"><div class="ph"><h2 style="margin:0">📅 Archive</h2><button id="ax" aria-label="Close">✕</button></div>
+  <p class="mut" style="margin:8px 0 0">Play puzzles you missed. Replays don’t count toward streaks, badges or leaderboards.</p>
+  <div class="hrow" data-d="${t}" style="margin-top:12px"><div><b>Today</b><span>${dayLabel(t,1)}</span></div><em>${pm.has(t)?pm.get(t).pts:'▶'}</em></div>
+  ${rows||'<p class="mut">No past puzzles yet. Check back tomorrow!</p>'}</div>`;
+  const close=()=>p.classList.add('hid');
+  $('#ax').onclick=close;p.onclick=e=>{if(e.target===p)close()};
+  p.querySelectorAll('.hrow').forEach(r=>r.onclick=()=>{close();startDay(+r.dataset.d)});
+}
+/* ---------- listen mode: play the full songs ---------- */
+let mode='play',cur=-1,shuffle=false,lq='',seeking=false;
+const au=new Audio();au.preload='none';
+const hasFull=()=>songs.some(x=>x.full);
+const todaySong=()=>songs.length?dailySong(dayNum()):null;
+const todayDone=()=>lget().some(x=>x.day===dayNum())||!!(sess&&me&&me.history.some(x=>x.day===dayNum()));
+const locked=x=>{const t=todaySong();return !!t&&x===t&&!todayDone()}; // today's mystery song stays hidden until the puzzle is finished
+const mmss=t=>isFinite(t)&&t>0?`${Math.floor(t/60)}:${pad(Math.floor(t%60))}`:'0:00';
+const thumb=x=>x.cover?`<img src="clips/${x.cover}" alt="" loading="lazy">`:'<div class="ph0">🎵</div>';
+function renderModes(){const m=$('#modes');if(!m)return;
+  if(!hasFull()){m.classList.add('hid');return}
+  m.classList.remove('hid');
+  m.innerHTML=`<button id="mp" class="${mode==='play'?'on':''}">🎮 Play</button><button id="ml" class="${mode==='listen'?'on':''}">🎧 Listen</button>`;
+  $('#mp').onclick=()=>setMode('play');$('#ml').onclick=()=>setMode('listen')}
+function setMode(m){
+  mode=m;if(m==='play')au.pause();
+  V.classList.toggle('hid',m!=='play');$('#listen').classList.toggle('hid',m!=='listen');
+  renderModes();if(m==='listen')renderListen();updPlayer()}
+function renderListen(){
+  const L=$('#listen');
+  L.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🎧 All songs <span class="mut">(${songs.length})</span></h2>
+  <p class="mut" style="margin:0 0 10px">Listen to the full songs. Today’s mystery song unlocks once you finish today’s puzzle.</p>
+  <div class="row"><input type="text" id="lq" placeholder="Search songs or artists…" value="${esc(lq)}" autocomplete="off"><button id="shuf" style="flex:none">${shuffle?'🔀 On':'🔀 Shuffle'}</button></div>
+  <div id="slist"></div></div>`;
+  $('#lq').oninput=e=>{lq=e.target.value;drawList()};
+  $('#shuf').onclick=e=>{shuffle=!shuffle;e.target.textContent=shuffle?'🔀 On':'🔀 Shuffle'};
+  drawList()}
+function drawList(){
+  const box=$('#slist');if(!box)return;const n=norm(lq);
+  box.innerHTML=songs.map((x,i)=>{const lk=locked(x);
+    if(n&&(lk||!norm(x.title+' '+x.artist).includes(n)))return '';
+    const nf=!x.full&&!lk;
+    return `<div class="songrow ${i===cur?'cur':''} ${lk?'lock':''} ${nf?'nofull':''}" data-i="${i}">${lk?'<div class="ph0">🔒</div>':thumb(x)}<div><b>${lk?'Today’s mystery song':esc(x.title)}</b><span class="sub2">${lk?'Finish today’s puzzle to unlock':nf?'Full audio not available':esc(x.artist)}</span></div><em>${i===cur&&!au.paused?'❚❚':lk||nf?'':'▶'}</em></div>`}).join('')||'<p class="mut">No songs match.</p>';
+  box.querySelectorAll('.songrow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i,x=songs[i];
+    if(locked(x))return toast('Finish today’s puzzle to unlock this one.');
+    if(!x.full)return toast('Full audio for this song isn’t on the site.');
+    if(i===cur){au.paused?au.play():au.pause()}else playIndex(i)})}
+function playIndex(i){const x=songs[i];if(!x||!x.full||locked(x))return;
+  cur=i;au.src='clips/'+x.full;au.play().catch(()=>toast('Couldn’t start that song. Tap play to try again.'));
+  updPlayer();
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.title,artist:x.artist,artwork:x.cover?[{src:'clips/'+x.cover,sizes:'360x360',type:'image/jpeg'}]:[]});
+    navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1))}catch(e){}}}
+function step(d){
+  const ok=songs.map((x,i)=>i).filter(i=>songs[i].full&&!locked(songs[i]));if(!ok.length)return;
+  let n;if(shuffle&&d>0)n=ok[Math.random()*ok.length|0];else{const p=ok.indexOf(cur);n=ok[(p+d+ok.length)%ok.length]}
+  playIndex(n)}
+function updPlayer(){
+  const b=$('#pbar');
+  if(mode!=='listen'||cur<0){b.classList.add('hid');document.body.classList.remove('pl');return}
+  const x=songs[cur];b.classList.remove('hid');document.body.classList.add('pl');
+  b.innerHTML=`<div class="pin">${thumb(x)}<div><b>${esc(x.title)}</b><span class="sub2">${esc(x.artist)}</span></div>
+  <div class="pctl"><button id="pv" aria-label="Previous">⏮</button><button id="pp" class="pri" aria-label="Play or pause">${au.paused?'▶':'❚❚'}</button><button id="pn" aria-label="Next">⏭</button></div>
+  <div class="seek"><span id="tc">${mmss(au.currentTime)}</span><input type="range" id="sk2" min="0" max="1000" value="${au.duration?Math.round(au.currentTime/au.duration*1000):0}" aria-label="Seek"><span id="td2">${mmss(au.duration)}</span></div></div>`;
+  $('#pv').onclick=()=>step(-1);$('#pn').onclick=()=>step(1);$('#pp').onclick=()=>{au.paused?au.play():au.pause()};
+  const sk=$('#sk2');sk.onpointerdown=()=>{seeking=true};sk.onpointerup=()=>{seeking=false};
+  sk.oninput=()=>{if(au.duration)au.currentTime=au.duration*sk.value/1000};
+  drawList()}
+au.addEventListener('timeupdate',()=>{const sk=$('#sk2');if(!sk||seeking)return;sk.value=au.duration?Math.round(au.currentTime/au.duration*1000):0;$('#tc').textContent=mmss(au.currentTime);$('#td2').textContent=mmss(au.duration)});
+au.addEventListener('loadedmetadata',()=>{const e=$('#td2');if(e)e.textContent=mmss(au.duration)});
+au.addEventListener('play',updPlayer);au.addEventListener('pause',updPlayer);
+au.addEventListener('ended',()=>step(1));
+au.addEventListener('error',()=>{if(cur>=0)toast('Couldn’t load that song. The full file may be missing from the site.')});
 function setup(msg='',retry=0){
   V.innerHTML=`<div class="card reveal"><h2>Guess the track</h2>
   <p class="mut">One new song every day. Six snippets, getting longer each time. Name the song, then go for the bonus rounds: cover art, artist, release quarter and BPM.</p>
@@ -329,9 +484,9 @@ async function loadClips(){
     const r=await fetch('clips/playlist.json',{cache:'no-cache'});
     if(!r.ok)throw new Error('playlist.json '+r.status+' at '+r.url);
     const j=await r.json();
-    songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,cover:x.cover||'',file:{url:'clips/'+encodeURIComponent(x.file)}}));
+    songs=j.map(x=>({title:x.title,artist:x.artist||'Unknown',year:+x.year||0,q:+x.q||0,bpm:+x.bpm||0,cover:x.cover||'',full:x.full||'',file:{url:'clips/'+encodeURIComponent(x.file)}}));
     if(songs.length<4)throw new Error('need at least 4 songs');
-    next();refreshMe();
+    next();renderModes();refreshMe();
   }catch(e){console.error(e);setup('Couldn’t load the playlist ('+(e&&e.message||e)+'). Check your connection and try again.',1)}
 }
 /* ---------- audio ---------- */
@@ -350,7 +505,7 @@ async function buf(s){
 }
 function stop(){try{src&&src.stop()}catch(e){}src=null;cancelAnimationFrame(raf);$('.wave')?.classList.remove('live')}
 async function play(len){
-  stop();const a=AC();if(a.state!=='running')await a.resume();
+  stop();au.pause();const a=AC();if(a.state!=='running')await a.resume();
   const pb=$('#pl'),cold=!g.song.buf&&!g.song.demo;if(cold&&pb)pb.textContent='…';
   let b;try{b=await buf(g.song)}catch(e){if(pb)pb.textContent='▶';alert('Couldn’t load or decode that file. '+e.message);return}
   if(pb)pb.textContent='▶';
@@ -364,14 +519,19 @@ async function play(len){
 function stagesFor(s){const st=['main'];
   if(s.cover&&new Set(songs.map(x=>x.cover).filter(Boolean)).size>=6)st.push('cover');
   st.push('artist');if(s.year)st.push('year');if(s.bpm)st.push('bpm');return st}
-function next(){
-  stop();const s=dailySong(),o=loadSave();
+function startDay(d){
+  if(mode!=='play')setMode('play');
+  stop();clearInterval(cdT);curDay=d;const s=dailySong(d),o=loadSave(d);
   if(o&&o.t===s.title)g={...o.g,song:s};
-  else{const stages=stagesFor(s);
-    g={song:s,n:0,hist:[],stage:'main',stages,pts:{},log:[],miss:0,list:[]}}
+  else{const e=lget().find(x=>x.day===d)||(sess&&me&&me.history.find(x=>x.day===d));
+    if(e&&e.title===s.title){adopt(e,s);return}
+    g={song:s,n:0,hist:[],stage:'main',stages:stagesFor(s),pts:{},log:[],miss:0,list:[]}}
+  g.late=isArch()?1:0;
   buf(s).catch(()=>{});view();
 }
-const chips=()=>`<div class="chips">${g.stages.map(x=>`<span class="chip ${g.stage===x?'on':g.pts[x]!==undefined?'done':''}">${{main:'Song',cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[x]}</span>`).join('')}</div>`;
+function next(){startDay(dayNum())}
+const banner=()=>isArch()?`<div class="abanner">📅 Replay · ${dayLabel(curDay,1)}<span>Doesn’t count toward streaks, badges or the leaderboard</span></div>`:'';
+const chips=()=>`${banner()}<div class="chips">${g.stages.map(x=>`<span class="chip ${g.stage===x?'on':g.pts[x]!==undefined?'done':''}">${{main:'Song',cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[x]}</span>`).join('')}</div>`;
 function view(){
   if(g.stage==='main')return main();if(g.stage==='end')return end();bonus();
 }
@@ -443,21 +603,31 @@ function bonus(){
       if(g.tries>=max){g.pts[st]=0;g.log.push([isY?'Release':'BPM','✗',0]);return skipStage()}bonus()}}
 }
 function skipStage(){stop();const i=g.stages.indexOf(g.stage);g.stage=g.stages[i+1]||'end';g.tries=0;g.bh=null;g.opts=null;g.copts=null;view()}
+function shareText(total){
+  const sq=g.lost?'🟥'.repeat(6):[...Array(6)].map((_,i)=>i<g.n?(g.hist[i]?.skip?'⬜':'🟥'):i===g.n?'🟩':'⬛').join('');
+  const icon={Cover:'🖼️',Artist:'🎤',Release:'📅',BPM:'🥁'};
+  const bon=g.log.filter(l=>l[0]!=='Song').map(l=>(icon[l[0]]||'•')+(l[1]==='✗'?'🟥':/^(1st try|1\/3)$/.test(l[1])?'🟩':'🟨')).join(' ');
+  const st=isArch()?0:(sess&&me?me.streak:statsOf(lget()).streak);
+  return `PHONKDLE ${dayLabel(curDay)}${isArch()?' (replay)':''} · ${total}/1600\n🎵 ${sq}${bon?'\n'+bon:''}${st>1?`\n🔥 ${st}-day streak`:''}\n${location.origin+location.pathname}`;
+}
 function end(){
   clearInterval(cdT);save();
-  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),s=g.song;
-  const sq=g.lost?'🟥'.repeat(6):[...Array(6)].map((_,i)=>i<g.n?(g.hist[i]?.skip?'⬜':'🟥'):i===g.n?'🟩':'⬛').join('');
-  const share=`PHONKDLE ${today()} ${sq}\n${g.log.map(l=>`${l[0]} ${l[1]}`).join(' · ')}\n${total} pts`;
-  V.innerHTML=`${reveal()}<div class="card"><div class="reveal"><div class="pts">${total}</div></div>
+  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),s=g.song,late=isArch();
+  V.innerHTML=`${banner()}${reveal()}<div class="card"><div class="reveal"><div class="pts">${total}</div></div>
   ${g.log.map(l=>`<div class="res"><span>${l[0]}</span><span class="mut">${esc(l[1])}</span><b>${l[2]}</b></div>`).join('')}
   <p class="mut" style="margin:12px 0 0">${s.artist?esc(s.artist):''}${s.year?' · '+(s.q?'Q'+s.q+' ':'')+s.year:''}${s.bpm?' · '+s.bpm+' BPM':''}</p></div>
-  <div class="card" id="lb"></div><div class="row"><button id="sh" class="pri">Copy result</button></div><p class="mut" style="text-align:center;margin-top:16px">Next song in <b id="cd" style="color:var(--tx)">--:--:--</b></p>`;
+  ${late?'':'<div class="card" id="lb"></div>'}<div class="row"><button id="sh" class="pri">Share result</button></div>
+  ${late?'<div class="row" style="margin-top:10px"><button id="ar">📅 Archive</button><button id="td">Today’s puzzle</button></div>':'<p class="mut" style="text-align:center;margin-top:16px">Next song in <b id="cd" style="color:var(--tx)">--:--:--</b></p>'}`;
   stop();
-  const tick=()=>{const e=$('#cd');if(!e)return clearInterval(cdT);const n=new Date(),t=Math.max(0,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000|0;
-    e.textContent=pad(t/3600|0)+':'+pad(t%3600/60|0)+':'+pad(t%60);if(t<=0){clearInterval(cdT);next()}};
   if(!g.synced)recordPlay();
-  lbRender(total);tick();cdT=setInterval(tick,1000);
-  $('#sh').onclick=async e=>{try{await navigator.clipboard.writeText(share);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}};
+  if(late){$('#ar').onclick=openArchive;$('#td').onclick=()=>startDay(dayNum())}
+  else{
+    const tick=()=>{const e=$('#cd');if(!e)return clearInterval(cdT);const n=new Date(),t=Math.max(0,new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000|0;
+      e.textContent=pad(t/3600|0)+':'+pad(t%3600/60|0)+':'+pad(t%60);if(t<=0){clearInterval(cdT);next()}};
+    lbRender(total);tick();cdT=setInterval(tick,1000)}
+  $('#sh').onclick=async e=>{const t=shareText(total);
+    if(navigator.share){try{await navigator.share({text:t});return}catch(err){if(err&&err.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(t);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}};
 }
 renderBar();loadGIS();setup();
 </script>
