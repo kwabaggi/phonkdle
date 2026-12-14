@@ -187,6 +187,40 @@ body.pl .app{padding-bottom:180px}
 .hrow span{display:block;font-size:13px;color:var(--mut)}.hrow em{font-style:normal;font-weight:800;color:var(--acc)}
 .bd{padding:2px 12px 6px;font-size:14px}.bd.hid{display:none}
 @media(prefers-reduced-motion:reduce){.grid,.st,.sk,.marq div,h1::before,h1::after,.play,.cw{animation:none}}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0,0,0,.2);
+}
+
+.volume-control .vol-icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.volume-control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--acc);
+  cursor: pointer;
+}
+
+.volume-control .vol-value {
+  min-width: 42px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
 </style>
 </head>
 <body>
@@ -436,9 +470,33 @@ function renderListen(){
   L.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🎧 All songs <span class="mut">(${songs.length})</span></h2>
   <p class="mut" style="margin:0 0 10px">Listen to the full songs. Today’s mystery song unlocks once you finish today’s puzzle.</p>
   <button id="bigplay" class="bigplay pri" aria-label="Play the playlist"></button>
+  <div class="volume-control">
+  <span class="vol-icon" id="volIcon">🔊</span>
+  <input
+    type="range"
+    id="volume"
+    min="0"
+    max="100"
+    value="${Math.round(au.volume * 100)}"
+    aria-label="Volume"
+  >
+  <span class="vol-value" id="volValue">${Math.round(au.volume * 100)}%</span>
+</div>
   <div class="row"><input type="text" id="lq" placeholder="Search songs or artists…" value="${esc(lq)}" autocomplete="off"><button id="shuf" style="flex:none">${shuffle?'🔀 On':'🔀 Shuffle'}</button></div>
   <div id="slist"></div></div>`;
   $('#lq').oninput=e=>{lq=e.target.value;drawList()};
+  const volume = $('#volume');
+const volValue = $('#volValue');
+const volIcon = $('#volIcon');
+
+volume.oninput = () => {
+  au.volume = volume.value / 100;
+  volValue.textContent = volume.value + '%';
+
+  volIcon.textContent =
+    au.volume === 0 ? '🔇' :
+    au.volume < 0.5 ? '🔉' : '🔊';
+};
   $('#shuf').onclick=e=>{shuffle=!shuffle;queue=[];hist=[];e.target.textContent=shuffle?'🔀 On':'🔀 Shuffle';updBig()};
   $('#bigplay').onclick=()=>{
     if(cur>=0){au.paused?au.play():au.pause();return}   // something is loaded: pause / resume
