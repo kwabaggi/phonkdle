@@ -9,12 +9,12 @@
 <meta property="og:title" content="PHONKDLE: guess the phonk track">
 <meta property="og:description" content="A new phonk song every day. Six snippets, four bonus rounds, one leaderboard.">
 <!-- IMPORTANT: replace with the real address of og.png on your site, e.g. https://USERNAME.github.io/REPO/og.png -->
-<meta property="og:image" content="https://github.com/kwabaggi/phonkdle/blob/46138b918dedbc85e27fdfbf154be83ee54efc10/og.png">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PHONKDLE: guess the phonk track">
 <meta name="twitter:description" content="A new phonk song every day. Six snippets, four bonus rounds, one leaderboard.">
-<meta name="twitter:image" content="https://github.com/kwabaggi/phonkdle/blob/46138b918dedbc85e27fdfbf154be83ee54efc10/og.png">
+<meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/og.png">
 <meta name="theme-color" content="#07040b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%94%3C/text%3E%3C/svg%3E">
 <style>
@@ -410,7 +410,7 @@ function openArchive(){
   p.querySelectorAll('.hrow').forEach(r=>r.onclick=()=>{close();startDay(+r.dataset.d)});
 }
 /* ---------- listen mode: play the full songs ---------- */
-let mode='play',cur=-1,shuffle=false,lq='',seeking=false;
+let mode='play',cur=-1,shuffle=false,lq='',seeking=false,queue=[],hist=[]; // shuffle: queue = songs still to come this round, hist = songs already played
 const au=new Audio();au.preload='none';
 const hasFull=()=>songs.some(x=>x.full);
 const todaySong=()=>songs.length?dailySong(dayNum()):null;
@@ -434,7 +434,7 @@ function renderListen(){
   <div class="row"><input type="text" id="lq" placeholder="Search songs or artists…" value="${esc(lq)}" autocomplete="off"><button id="shuf" style="flex:none">${shuffle?'🔀 On':'🔀 Shuffle'}</button></div>
   <div id="slist"></div></div>`;
   $('#lq').oninput=e=>{lq=e.target.value;drawList()};
-  $('#shuf').onclick=e=>{shuffle=!shuffle;e.target.textContent=shuffle?'🔀 On':'🔀 Shuffle'};
+  $('#shuf').onclick=e=>{shuffle=!shuffle;queue=[];hist=[];e.target.textContent=shuffle?'🔀 On':'🔀 Shuffle'};
   drawList()}
 function drawList(){
   const box=$('#slist');if(!box)return;const n=norm(lq);
@@ -446,15 +446,27 @@ function drawList(){
     if(locked(x))return toast('Finish today’s puzzle to unlock this one.');
     if(!x.full)return toast('Full audio for this song isn’t on the site.');
     if(i===cur){au.paused?au.play():au.pause()}else playIndex(i)})}
-function playIndex(i){const x=songs[i];if(!x||!x.full||locked(x))return;
+function playIndex(i,internal){const x=songs[i];if(!x||!x.full||locked(x))return;
+  if(!internal&&shuffle){queue=queue.filter(q=>q!==i);if(cur>=0&&cur!==i)hist.push(cur)} // picked by hand: counts as played this round
   cur=i;au.src='clips/'+x.full;au.play().catch(()=>toast('Couldn’t start that song. Tap play to try again.'));
   updPlayer();
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.title,artist:x.artist,artwork:x.cover?[{src:'clips/'+x.cover,sizes:'360x360',type:'image/jpeg'}]:[]});
     navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1))}catch(e){}}}
+const playable=()=>songs.map((x,i)=>i).filter(i=>songs[i].full&&!locked(songs[i]));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function step(d){
-  const ok=songs.map((x,i)=>i).filter(i=>songs[i].full&&!locked(songs[i]));if(!ok.length)return;
-  let n;if(shuffle&&d>0)n=ok[Math.random()*ok.length|0];else{const p=ok.indexOf(cur);n=ok[(p+d+ok.length)%ok.length]}
-  playIndex(n)}
+  if(!shuffle){ // in order
+    const ok=playable();if(!ok.length)return;
+    const p=ok.indexOf(cur);return playIndex(ok[(p+d+ok.length)%ok.length])}
+  if(d>0){ // shuffle: every song plays once before any repeats
+    queue=queue.filter(i=>songs[i].full&&!locked(songs[i]));
+    if(!queue.length){queue=shuf(playable().filter(i=>i!==cur));hist=[]} // round finished: reshuffle, never starting with the song that just played
+    if(!queue.length){if(cur>=0)playIndex(cur,true);return}
+    const n=queue.shift();if(cur>=0)hist.push(cur);playIndex(n,true)}
+  else{ // previous: go back through what was actually played
+    const prev=hist.pop();if(prev===undefined){au.currentTime=0;return}
+    if(cur>=0)queue.unshift(cur);playIndex(prev,true)}
+}
 function updPlayer(){
   const b=$('#pbar');
   if(mode!=='listen'||cur<0){b.classList.add('hid');document.body.classList.remove('pl');return}
