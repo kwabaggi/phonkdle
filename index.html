@@ -223,6 +223,7 @@ body.pl .app{padding-bottom:180px}
 
 </style>
 </head>
+<script src="bracket.js"></script>
 <body>
 <div class="deco"><div class="grid"></div><div class="sk" style="top:12%;left:4%;font-size:90px">☠</div><div class="sk" style="top:58%;right:5%;font-size:120px;animation-delay:-5s">☠</div><div class="sk" style="top:30%;right:12%;font-size:60px;animation-delay:-3s">🔔</div><div class="sk" style="top:75%;left:8%;font-size:70px;animation-delay:-8s">🔔</div><div class="st" style="top:22%;animation-delay:0s"></div><div class="st" style="top:46%;animation-delay:2.2s"></div><div class="st" style="top:70%;animation-delay:4s"></div><div class="scan"></div></div><canvas id="fx"></canvas><div id="cel"></div>
 <div class="marq"><div>PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ PHONK ✦ DRIFT ✦ MONTAGEM ✦ COWBELL ✦ 130 BPM ✦ ☠ ✦ </div></div>
@@ -371,7 +372,7 @@ function openProfile(){
   <div class="stats"><div><b>🔥 ${st.streak}</b><span>day streak</span></div><div><b>${st.best}</b><span>best streak</span></div><div><b>${st.played}</b><span>played</span></div><div><b>${avg}</b><span>avg pts</span></div></div>
   ${badgesHtml(st)}
   ${sess?`<div class="row" style="margin-bottom:6px"><input type="text" id="un" maxlength="16" placeholder="Choose a username" value="${esc(me&&me.username||'')}"><button class="pri" id="us" style="flex:none">Save</button></div><p class="mut" style="margin:0 0 6px">This is the name shown on the leaderboard.</p>`:''}
-  ${sess?'':GCID&&API?'<p class="mut" style="margin:0 0 10px">Sign in with your Google account to keep your streak and past scores on every device. We only use your Google name and ID to save your progress.</p><div id="gbtn">${gWidget()}</div>':'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
+  ${sess?'':GCID&&API?`<p class="mut" style="margin:0 0 10px">Sign in with your Google account to keep your streak and past scores on every device. We only use your Google name and ID to save your progress.</p><div id="gbtn">${gWidget()}</div>`:'<p class="mut" style="margin:0">Streaks and scores are saved on this device.</p>'}
   <p class="mut" id="pmsg" style="margin:8px 0 0;color:var(--warn)"></p>
   <h3>Past scores</h3>
   ${rows.length?rows.map(r=>{const l=pj(r.state).log||[];return `<div class="hrow" data-d="${r.day}"><div><b>${dl(r.day)}</b><span>${esc(r.title)}${pj(r.state).late?' · replay':''}</span></div><em>${r.pts}</em></div><div class="bd hid" id="bd${r.day}">${l.map(x=>`<div class="res"><span>${esc(x[0])}</span><span class="mut">${esc(x[1])}</span><b>${x[2]}</b></div>`).join('')}</div>`}).join(''):'<p class="mut">No finished games yet. Today’s will show up here.</p>'}
