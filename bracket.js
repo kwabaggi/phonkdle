@@ -26,8 +26,8 @@
     let h=`<div class="card"><h2>Round ${b.round}</h2><p class="mut">Tap a cover to vote. You can change it until the round closes.</p>`;
     for(let i=0;i<b.slots.length;i+=2){
       const pair=[b.slots[i],b.slots[i+1]],m=i/2;if(pair.includes(-1))continue;
-      h+='<div class="row" style="margin-top:18px;flex-wrap:nowrap">'+pair.map(p=>{const s=find(b.titles[p]),n=(data.counts.find(c=>c.m===m&&c.pick===p)||{}).n||0;
-        return `<div style="min-width:0;text-align:center"><button class="cv ${data.mine[m]===p?'ok':''}" style="width:100%" data-m="${m}" data-p="${p}">${s.cover?`<img src="clips/${s.cover}" alt="Vote">`:'Vote'}</button><div style="font-size:13px">#${p+1} ${esc(s.title)}</div><div class="mut">${n} vote${n===1?'':'s'}</div>${s.full?`<button data-play="${esc(s.full)}">▶ / ❚❚</button>`:''}</div>`}).join('')+'</div>';
+      h+='<div class="row" style="margin-top:18px;flex-wrap:nowrap">'+pair.map(p=>{const s=find(b.titles[p]);
+        return `<div style="min-width:0;text-align:center"><button class="cv ${data.mine[m]===p?'ok':''}" style="width:100%" data-m="${m}" data-p="${p}">${s.cover?`<img src="clips/${s.cover}" alt="Vote">`:'Vote'}</button><div style="font-size:13px">#${p+1} ${esc(s.title)}</div>${s.full?`<button data-play="${esc(s.full)}">▶ / ❚❚</button>`:''}</div>`}).join('')+'</div>';
     }
     box.innerHTML=h+'</div>'+(data.admin?'<button class="pri" id="close">Close round</button> <button id="reset">Reset bracket</button>':'');
     box.querySelectorAll('.cv').forEach(e=>e.onclick=()=>act('/bracket/vote',{round:b.round,m:+e.dataset.m,pick:+e.dataset.p}));
