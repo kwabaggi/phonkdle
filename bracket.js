@@ -1,6 +1,18 @@
 // Bracket tab for Phonkdle. Load after the main script in index.html.
 (()=>{
   const box=document.createElement('div');box.id='bracket';box.className='hid';$('.app').appendChild(box);
+  document.head.insertAdjacentHTML('beforeend',`<style>
+  .bt{display:flex;gap:24px}
+  .bc{flex:none;width:200px;display:flex;flex-direction:column}
+  .bg{flex:1;display:flex;flex-direction:column}
+  .bx{flex:1 0 auto;flex-basis:0;min-height:52px;display:flex;align-items:center;position:relative}
+  .bm{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+  .bc:not(:last-child) .bx:nth-child(odd):not(:last-child)::after,.bc:not(:last-child) .bx:nth-child(even)::after{content:"";position:absolute;left:100%;width:12px;height:50%;border-right:2px solid var(--acc2)}
+  .bc:not(:last-child) .bx:nth-child(odd):not(:last-child)::after{top:calc(50% - 1px);border-top:2px solid var(--acc2)}
+  .bc:not(:last-child) .bx:nth-child(even)::after{bottom:calc(50% - 1px);border-bottom:2px solid var(--acc2)}
+  .bc:not(:first-child) .bx::before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:12px;border-top:2px solid var(--acc2)}
+  .bc:last-child .bx::before{width:24px}
+  </style>`);
   const snd=new Audio();let data=null,seen='',tab='vote',extra=[];
   fetch('clips/bracket-extra.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(x=>{extra=x;if(data&&mode==='bracket')draw()}).catch(()=>{});
   const all=()=>[...new Map([...songs,...extra].map(s=>[s.title,s])).values()];
@@ -63,10 +75,10 @@
       for(let i=0;i<len;i+=Math.min(2,len)){
         const rows=(len===1?[0]:[i,i+1]).map(k=>{const p=s?s[k]:undefined,won=p>=0&&H[r+1]&&H[r+1][k>>1]===p;
           return `<div style="padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${won?'color:var(--ok);font-weight:700':''}">${p===undefined?'—':p<0?'<span class="mut">bye</span>':'#'+(p+1)+' '+esc(b.titles[p])}</div>`});
-        games.push(`<div style="border:1px solid var(--line);border-radius:8px;margin:3px 0;background:var(--bg2)">${rows.join('')}</div>`)}
+        games.push(`<div class="bx"><div class="bm">${rows.join('')}</div></div>`)}
       const name=r===rounds?'Winner':r===rounds-1?'Final':r===rounds-2?'Semifinals':'Round '+(r+1);
-      cols.push(`<div style="flex:none;width:200px;display:flex;flex-direction:column"><b>${name}</b><div style="flex:1;display:flex;flex-direction:column;justify-content:space-around">${games.join('')}</div></div>`)}
-    return `<div class="card" style="overflow:auto;max-height:75vh;font-size:12px"><div style="display:flex;gap:12px">${cols.join('')}</div></div>`;
+      cols.push(`<div class="bc"><b>${name}</b><div class="bg">${games.join('')}</div></div>`)}
+    return `<div class="card" style="overflow:auto;max-height:75vh;font-size:12px"><div class="bt">${cols.join('')}</div></div>`;
   }
   // shrink a picture to 16x16 so covers can be compared with the tier list crops
   const sig=src=>new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(i,0,0,16,16);res(x.getImageData(0,0,16,16).data)};i.onerror=()=>res(null);i.src=src});
