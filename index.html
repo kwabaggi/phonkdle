@@ -245,6 +245,9 @@ let songs=[],files=[],g=null,ctx=null,src=null,raf=0,last=-1;
 const $=s=>document.querySelector(s), V=$('#view');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const num=x=>Number.isFinite(+x)?+x:0; // a missing/invalid score counts as 0, never NaN
+const sumPts=p=>Object.values(p||{}).reduce((a,b)=>a+num(b),0);
+function nextStage(ms){busy=1;setTimeout(()=>{busy=0;skipStage()},ms)} // ignore clicks during the pause before the next round
 const AC=()=>ctx||(ctx=new(window.AudioContext||window.webkitAudioContext)());
 
 /* ---------- setup ---------- */
@@ -307,7 +310,7 @@ async function lbRender(total){
     if(!won){f.innerHTML='<p class="mut" style="margin:0">Get the song right to join the leaderboard.</p>';return}
     let nm='';try{nm=localStorage.getItem('phonkdle:name')||''}catch(e){}if(sess)nm=(me&&me.username)||sess.name;
     f.innerHTML=`<div class="row"><input type="text" id="nm" maxlength="16" placeholder="${sess?'Choose a username':'Your name'}" value="${esc(nm)}"><button class="pri" id="sn" style="flex:none">Submit score</button></div><p class="mut" id="lbm" style="margin:8px 0 0"></p>`;
-    const go=async()=>{const v=$('#nm').value.trim();if(!v)return;const b=$('#sn');b.disabled=true;
+    const go=async()=>{const v=$('#nm').value.trim();if(!v)return;if(!Number.isFinite(total)){$('#lbm').textContent='Score error. Reload the page and try again.';return}const b=$('#sn');b.disabled=true;
       try{try{localStorage.setItem('phonkdle:name',v)}catch(e){}
         if(sess&&v!==((me&&me.username)||'')){ // signed-in players appear under their username; set it first
           const ur=await fetch(apiBase()+'/username',{method:'POST',headers:{'Content-Type':'application/json',...authH()},body:JSON.stringify({name:v})});
@@ -336,7 +339,7 @@ const GCID='1081427706865-voqoi90bid9hpe6h5op7t4cubk19ro6m.apps.googleuserconten
 let sess=null,me=null;
 try{sess=JSON.parse(localStorage.getItem('phonkdle:sess'))}catch(e){}
 const authH=()=>sess?{Authorization:'Bearer '+sess.token}:{};
-const lget=()=>{try{return JSON.parse(localStorage.getItem('phonkdle:hist'))||[]}catch(e){return[]}};
+const lget=()=>{try{return(JSON.parse(localStorage.getItem('phonkdle:hist'))||[]).map(x=>({...x,pts:num(x.pts)}))}catch(e){return[]}};
 const lset=a=>{try{localStorage.setItem('phonkdle:hist',JSON.stringify(a.slice(0,400)))}catch(e){}};
 const pj=x=>{if(x&&typeof x==='object')return x;try{return JSON.parse(x)||{}}catch(e){return{}}};
 function statsOf(rows){/* replays of past days don't count */const days=rows.filter(r=>!pj(r.state).late).map(r=>r.day).sort((a,b)=>b-a);let streak=0;
@@ -423,10 +426,11 @@ function adopt(t,s){ // today's finished game from another device
   save();view();
 }
 async function recordPlay(){
-  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),day=curDay,late=isArch();
+  const total=sumPts(g.pts),day=curDay,late=isArch();
   const entry={day,pts:total,title:g.song.title,state:{pts:g.pts,log:g.log,n:g.n,lost:g.lost?1:0,hist:g.hist.map(h=>h.skip?1:0),...(late?{late:1}:{})}};
   const h=lget(),before=sess&&me?me.streak:statsOf(h).streak;
-  if(!h.some(x=>x.day===day)){h.push(entry);h.sort((a,b)=>b.day-a.day);lset(h)}
+  const hi=h.findIndex(x=>x.day===day);
+  if(hi<0){h.push(entry);h.sort((a,b)=>b.day-a.day);lset(h)}else if(h[hi].pts!==total){h[hi]=entry;lset(h)}
   renderBar();
   let after=statsOf(lget()).streak;
   if(sess&&API&&await pushPlay(entry)){g.synced=1;save();renderBar();if(me)after=me.streak}
@@ -638,7 +642,7 @@ function main(){
   $('#sb').onclick=submit;
   $('#sk').onclick=()=>{if(busy)return;g.hist.push({skip:1});advance()};
   function submit(){if(busy)return;const s=songs.find(x=>norm(x.title)===norm(q.value));if(!s){q.focus();q.style.outline='2px solid var(--bad)';return}
-    if(s===g.song){g.mainTries=g.n+1;g.pts.song=SONGP[g.n];g.log.push(['Song',g.n+1+'/6',g.pts.song]);g.stage=g.stages[1];stop();busy=1;ls.classList.add('hid');save();celebrate(true,g.song.title);setTimeout(()=>{busy=0;view()},1900);return}
+    if(s===g.song){g.mainTries=g.n+1;g.pts.song=num(SONGP[g.n]);g.log.push(['Song',g.n+1+'/6',g.pts.song]);g.stage=g.stages[1];stop();busy=1;ls.classList.add('hid');save();celebrate(true,g.song.title);setTimeout(()=>{busy=0;view()},1900);return}
     g.hist.push({t:s.title});advance()}
   function advance(){if(g.hist.length>=6){g.pts.song=0;g.log.push(['Song','✗',0]);g.lost=1;g.stage='end';stop();return view()}
     g.n=g.hist.length;main();play(L[g.n])}
@@ -666,26 +670,26 @@ function bonus(){
   }
   V.innerHTML=`${chips()}${g.stage==='artist'||1?'':''}<div class="card">${body}</div><div class="row"><button id="rp">▶ Replay 12s</button><button id="gv">Give up this question</button></div>`;
   $('#rp').onclick=()=>play(12);
-  $('#gv').onclick=()=>{g.pts[st]=0;g.log.push([{cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[st],'✗',0]);g.revealed=(g.revealed||[]).concat(st);skipStage()};
-  if(st==='cover')document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-    if(g.copts[i]===g.song.cover){b.classList.add('ok');celebrate(false);g.pts.cover=COVP[g.cwrong.length];g.log.push(['Cover',g.cwrong.length?'2nd try':'1st try',g.pts.cover]);setTimeout(skipStage,700)}
-    else{g.cwrong.push(i);if(g.cwrong.length>=2){g.pts.cover=0;g.log.push(['Cover','✗',0]);b.classList.add('bad');setTimeout(skipStage,700)}else bonus()}});
-  else if(st==='artist')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-    if(g.opts[i]===g.song.artist){b.classList.add('ok');celebrate(false);g.pts.artist=ARTP[g.wrong.length];g.log.push(['Artist',g.wrong.length?'2nd try':'1st try',g.pts.artist]);setTimeout(skipStage,700)}
-    else{g.wrong.push(i);if(g.wrong.length>=2){g.pts.artist=0;g.log.push(['Artist','✗',0]);b.classList.add('bad');setTimeout(skipStage,700)}else bonus()}});
+  $('#gv').onclick=()=>{if(busy)return;g.pts[st]=0;g.log.push([{cover:'Cover',artist:'Artist',year:'Release',bpm:'BPM'}[st],'✗',0]);g.revealed=(g.revealed||[]).concat(st);skipStage()};
+  if(st==='cover')document.querySelectorAll('.cv').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.i;
+    if(g.copts[i]===g.song.cover){b.classList.add('ok');celebrate(false);g.pts.cover=num(COVP[g.cwrong.length]);g.log.push(['Cover',g.cwrong.length?'2nd try':'1st try',g.pts.cover]);nextStage(700)}
+    else{g.cwrong.push(i);if(g.cwrong.length>=2){g.pts.cover=0;g.log.push(['Cover','✗',0]);b.classList.add('bad');nextStage(700)}else bonus()}});
+  else if(st==='artist')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.i;
+    if(g.opts[i]===g.song.artist){b.classList.add('ok');celebrate(false);g.pts.artist=num(ARTP[g.wrong.length]);g.log.push(['Artist',g.wrong.length?'2nd try':'1st try',g.pts.artist]);nextStage(700)}
+    else{g.wrong.push(i);if(g.wrong.length>=2){g.pts.artist=0;g.log.push(['Artist','✗',0]);b.classList.add('bad');nextStage(700)}else bonus()}});
   else{const inp=$('#n');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
-    $('#ok').onclick=()=>{const v=+inp.value;if(!v)return;const isY=st==='year',max=3,hasQ=!!g.song.q;
+    $('#ok').onclick=()=>{if(busy)return;const v=+inp.value;if(!v)return;const isY=st==='year',max=3,hasQ=!!g.song.q;
       if(isY&&(v<1900||v>2100))return;
       const q=hasQ&&isY?+$('#qq').value:0;
       const guess=isY?(hasQ?v*4+q-1:v):v,t=isY?(hasQ?g.song.year*4+g.song.q-1:g.song.year):g.song.bpm;
       g.bh=g.bh||[];g.tries++;
       const hit=isY?guess===t:Math.abs(guess-t)<=3;
-      if(hit){g.pts[st]=(isY?YEARP:BPMP)[g.tries-1];g.log.push([isY?'Release':'BPM',g.tries+'/'+max,g.pts[st]]);celebrate(false);return skipStage()}
+      if(hit){g.pts[st]=num((isY?YEARP:BPMP)[g.tries-1]);g.log.push([isY?'Release':'BPM',g.tries+'/'+max,g.pts[st]]);celebrate(false);return skipStage()}
       const d=guess-t;
       g.bh.push({v:isY&&hasQ?'Q'+q+' '+v:v,m:isY?(v===g.song.year?'Right year · ':'')+(d>0?'Song is older ⬇':'Song is newer ⬆'):(d>0?(Math.abs(d)>15?'Much slower':'A bit slower'):(Math.abs(d)>15?'Much faster':'A bit faster'))});
       if(g.tries>=max){g.pts[st]=0;g.log.push([isY?'Release':'BPM','✗',0]);return skipStage()}bonus()}}
 }
-function skipStage(){stop();const i=g.stages.indexOf(g.stage);g.stage=g.stages[i+1]||'end';g.tries=0;g.bh=null;g.opts=null;g.copts=null;view()}
+function skipStage(){if(g.stage==='main'||g.stage==='end')return;stop();const i=g.stages.indexOf(g.stage);g.stage=g.stages[i+1]||'end';g.tries=0;g.bh=null;g.opts=null;g.copts=null;view()}
 function shareText(total){
   const sq=g.lost?'🟥'.repeat(6):[...Array(6)].map((_,i)=>i<g.n?(g.hist[i]?.skip?'⬜':'🟥'):i===g.n?'🟩':'⬛').join('');
   const icon={Cover:'🖼️',Artist:'🎤',Release:'📅',BPM:'🥁'};
@@ -695,7 +699,7 @@ function shareText(total){
 }
 function end(){
   clearInterval(cdT);save();
-  const total=Object.values(g.pts).reduce((a,b)=>a+b,0),s=g.song,late=isArch();
+  const total=sumPts(g.pts),s=g.song,late=isArch();
   V.innerHTML=`${banner()}${reveal()}<div class="card"><div class="reveal"><div class="pts">${total}</div></div>
   ${g.log.map(l=>`<div class="res"><span>${l[0]}</span><span class="mut">${esc(l[1])}</span><b>${l[2]}</b></div>`).join('')}
   <p class="mut" style="margin:12px 0 0">${s.artist?esc(s.artist):''}${s.year?' · '+(s.q?'Q'+s.q+' ':'')+s.year:''}${s.bpm?' · '+s.bpm+' BPM':''}</p></div>

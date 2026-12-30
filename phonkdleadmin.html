@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PHONKDLE admin</title>
+<style>
+:root{--bg:#07040b;--card:#160a1e;--line:rgba(255,255,255,.14);--tx:#f4eefa;--mut:#a595b8;--acc:#ff2e63;--acc2:#a855f7;--ok:#2ee59d;--bad:#ff4d6d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,rgba(255,46,99,.25),transparent),radial-gradient(800px 500px at -10% 0,rgba(168,85,247,.28),transparent),var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+h1{margin:0 0 4px;font:900 30px/1.1 "Arial Black",system-ui}
+.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input{width:100%;background:#0d0613;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+input:focus{outline:2px solid var(--acc2)}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#24112f;color:var(--tx);border-radius:10px;padding:10px 16px}
+button:hover{border-color:var(--acc2)}
+button.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#fff}
+button.del{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:140px}.row>button{flex:none}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:12px;color:var(--mut);text-align:left;text-transform:uppercase;letter-spacing:.06em;padding:6px}
+td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}
+td input{padding:8px 10px}
+td.rk{width:34px;color:var(--mut)}td.pt{width:96px}td.ac{width:1%;white-space:nowrap}
+.id{font:11px ui-monospace,Menlo,monospace;color:var(--mut)}
+#msg{min-height:22px;font-weight:600}
+.ok{color:var(--ok)}.err{color:var(--bad)}
+.hit{display:block;width:100%;text-align:left;margin-top:6px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--tx);font-size:14px}.chk input{width:auto}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PHONKDLE admin</h1>
+  <p class="sub">Fix leaderboard scores by hand. Keep this page private: don’t link to it anywhere public.</p>
+
+  <div class="card">
+    <h2>1. Connect</h2>
+    <label for="api">Worker address</label>
+    <input id="api" value="https://phonkdle.fisherwalt95.workers.dev" autocomplete="off">
+    <label for="key">Admin key (the ADMIN_KEY secret you set in Cloudflare)</label>
+    <input id="key" type="password" autocomplete="off" placeholder="paste it here, it is only kept until you close this tab">
+  </div>
+
+  <div class="card">
+    <h2>2. Pick a day</h2>
+    <div class="row">
+      <div><label for="date">Date</label><input id="date" type="date"></div>
+      <button class="pri" id="load">Load scores</button>
+    </div>
+    <p class="sub" style="margin:8px 0 0" id="dayinfo"></p>
+  </div>
+
+  <div class="card">
+    <h2>Scores</h2>
+    <div id="msg"></div>
+    <div class="scroll"><table id="tbl" hidden><thead><tr><th></th><th>Name</th><th>Points</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="sub" id="empty" style="margin:6px 0 0">Load a day to see its scores.</p>
+  </div>
+
+  <div class="card">
+    <h2>Add or replace a score</h2>
+    <p class="sub" style="margin:0 0 6px">Use this when a score never registered. For a signed-in player, find them by username so the score and their streak both get fixed.</p>
+    <div class="row">
+      <div><label for="fq">Find a signed-in player by username</label><input id="fq" placeholder="start typing a username" autocomplete="off"></div>
+    </div>
+    <div id="found"></div>
+    <div class="row">
+      <div><label for="an">Name on the leaderboard</label><input id="an" maxlength="24" placeholder="e.g. Ana"></div>
+      <div><label for="ap">Points (0–1600)</label><input id="ap" type="number" min="0" max="1600" placeholder="e.g. 1200"></div>
+    </div>
+    <label for="aid">Player ID (filled in when you pick a player above; leave empty for a guest entry)</label>
+    <input id="aid" placeholder="g:1234… or empty" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="aplay" checked> Also count this day toward their streak and history (signed-in players only)</label>
+    <label for="at">Song title to show in their history (optional)</label>
+    <input id="at" placeholder="(added by admin)">
+    <div class="row" style="margin-top:14px"><button class="pri" id="add">Save score</button></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();$('#date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+try{$('#api').value=localStorage.getItem('phonkdle:adminApi')||$('#api').value;$('#key').value=sessionStorage.getItem('phonkdle:adminKey')||''}catch(e){}
+const dayNum=()=>{const[y,m,d]=$('#date').value.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
+const base=()=>$('#api').value.trim().replace(/\/+$/,'');
+function say(t,cls){const m=$('#msg');m.textContent=t;m.className=cls||''}
+async function api(path,body){
+  try{localStorage.setItem('phonkdle:adminApi',$('#api').value);sessionStorage.setItem('phonkdle:adminKey',$('#key').value)}catch(e){}
+  const r=await fetch(base()+path,{method:body?'POST':'GET',headers:{'X-Admin-Key':$('#key').value,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===403)throw new Error('Wrong admin key (or ADMIN_KEY isn’t set on the Worker).');
+  if(!r.ok)throw new Error(j.error||('Server error '+r.status));
+  return j}
+async function load(keep){
+  $('#dayinfo').textContent='Day number '+dayNum();
+  try{
+    if(!keep)say('Loading…');const j=await api('/admin/scores?day='+dayNum());
+    const tb=$('#tbl tbody');tb.innerHTML='';
+    j.rows.forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="rk">${i+1}</td><td><input class="n" maxlength="24" value="${esc(r.name)}"><div class="id">${esc(r.cid)}</div></td><td class="pt"><input class="p" type="number" min="0" max="1600" value="${r.pts}"></td><td class="ac"><button class="pri s">Save</button> <button class="del d">Delete</button></td>`;
+      tr.querySelector('.s').onclick=async()=>{try{
+        await api('/admin/score',{day:dayNum(),cid:r.cid,name:tr.querySelector('.n').value,pts:parseInt(tr.querySelector('.p').value,10)});
+        say('Saved '+tr.querySelector('.n').value+'.','ok');load(true)}catch(e){say(e.message,'err')}};
+      tr.querySelector('.d').onclick=async()=>{if(!confirm('Delete '+r.name+'’s score for this day?'))return;try{
+        await api('/admin/delete',{day:dayNum(),cid:r.cid});say('Deleted.','ok');load(true)}catch(e){say(e.message,'err')}};
+      tb.appendChild(tr)});
+    $('#tbl').hidden=!j.rows.length;$('#empty').hidden=!!j.rows.length;
+    if(!j.rows.length)$('#empty').textContent='No scores for this day yet.';
+    if(!keep)say(j.rows.length+' score'+(j.rows.length===1?'':'s')+' loaded.','ok');
+  }catch(e){say(e.message,'err')}}
+$('#load').onclick=load;$('#date').onchange=()=>{$('#dayinfo').textContent='Day number '+dayNum()};
+$('#dayinfo').textContent='Day number '+dayNum();
+let ft=0;
+$('#fq').oninput=()=>{clearTimeout(ft);const q=$('#fq').value.trim();if(q.length<2){$('#found').innerHTML='';return}
+  ft=setTimeout(async()=>{try{const j=await api('/admin/users?q='+encodeURIComponent(q));
+    $('#found').innerHTML=j.rows.length?j.rows.map(u=>`<button class="hit" data-id="${esc(u.uid)}" data-n="${esc(u.username)}">${esc(u.username)} <span class="id">${esc(u.uid)}</span></button>`).join(''):'<p class="sub">No signed-in player with that username.</p>';
+    $('#found').querySelectorAll('.hit').forEach(b=>b.onclick=()=>{$('#aid').value=b.dataset.id;$('#an').value=b.dataset.n;$('#found').innerHTML='';$('#fq').value=''})}
+    catch(e){say(e.message,'err')}},300)};
+$('#add').onclick=async()=>{
+  const name=$('#an').value.trim(),pts=parseInt($('#ap').value,10),cid=$('#aid').value.trim();
+  if(!name||!(pts>=0&&pts<=1600)){say('Enter a name and points between 0 and 1600.','err');return}
+  try{await api('/admin/score',{day:dayNum(),cid,name,pts,...($('#aplay').checked&&cid.startsWith('g:')?{play:{title:$('#at').value.trim()||'(added by admin)'}}:{})});
+    say('Saved '+name+' with '+pts+' points.','ok');$('#an').value=$('#ap').value=$('#aid').value=$('#at').value='';load(true)}catch(e){say(e.message,'err')}};
+</script>
+</body>
+</html>
